@@ -7,15 +7,17 @@ function layout({ width = 1440, height = 900, touch = false, reduce = false } = 
   const compact = { matches: width <= 820 || height < 600 || touch, addEventListener(_, fn) { this.change = fn; } };
   const reduced = { matches: reduce, addEventListener(_, fn) { this.change = fn; } };
   const timers = new Map(); let id = 0, reloads = 0;
+  const lifecycle = [];
   const context = { matchMedia: q => q.includes('reduced-motion') ? reduced : compact,
     setTimeout: fn => { timers.set(++id, fn); return id; }, clearTimeout: n => timers.delete(n),
     requestAnimationFrame: fn => { timers.set(++id, fn); return id; }, cancelAnimationFrame: n => timers.delete(n),
     document: { documentElement: { classList: { remove() {}, add() {} } }, querySelectorAll: () => [{ id: 'projects', getBoundingClientRect: () => ({ top: 40 }) }] },
     innerHeight: height, history: { state: null, replaceState(_, __, hash) { context.hash = hash; } },
-    location: { reload: () => reloads++ } };
+    Event, dispatchEvent: event => lifecycle.push(event.type),
+    location: { reload: () => { lifecycle.push('reload'); reloads++; } } };
   context.window = context;
   vm.runInNewContext(code, context);
-  return { context, compact, flush: () => { const work = [...timers.values()]; timers.clear(); work.forEach(fn => fn()); }, reloads: () => reloads };
+  return { context, compact, lifecycle, flush: () => { const work = [...timers.values()]; timers.clear(); work.forEach(fn => fn()); }, reloads: () => reloads };
 }
 test('document mode covers narrow, shallow, landscape touch and reduced motion', () => {
   for (const options of [{ width: 820 }, { height: 599 }, { width: 932, touch: true }, { reduce: true }]) {
@@ -31,6 +33,7 @@ test('mode changes debounce and retain the current document section', () => {
   l.compact.change(); l.compact.change(); l.flush();
   assert.equal(l.reloads(), 1);
   assert.equal(l.context.hash, '#projects');
+  assert.deepEqual(l.lifecycle, ['portfolio:layout-reload', 'reload']);
 });
 test('temporary boundary crossing does not reload and resize callbacks coalesce', () => {
   const l = layout();

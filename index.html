@@ -20,7 +20,9 @@
 <link rel="apple-touch-icon" href="profile/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<script src="profile/layout.js"></script>
+<link rel="stylesheet" href="profile/scrapbook/cover.css?v=archive1">
+<link rel="stylesheet" href="profile/scrapbook/pages.css?v=prints1">
+<script src="profile/layout.js?v=archive1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -3301,7 +3303,7 @@ window.ticker = (() => {
     // 맥북은 WebGL이라 DOM 명함을 가리지 못해 명함이 화면을 뚫고 지나가 보였다(10-21 대표님 화면, 겹침은 p≈1.36부터) → 겹치기 전에 다 잠긴다
     // 세로 화면은 카메라가 긴 책상을 따라 내려가 맨 아래 명함을 만나는 구간(p 1~1.18)이 있어, 그 뒤(1.22~1.47)에 잠긴다
     const dim0 = innerWidth <= 820 ? web - 0.78 : web - 0.95;
-    if (web > 0) Hero.desk.show(1 - ease((s.p - dim0) / 0.25) + ease((s.p - (end - 1)) / 0.3));
+    if (web > 0) Hero.desk.show(1 - ease((s.p - dim0) / 0.25));
     // 맺음 자리: 명함이 다 잠긴 뒤(맥북 앞 정거장 0.2 앞)부터 맥북 왼쪽 여백에 있다. 보이지 않는 동안 바뀌므로 되감아도 순간 이동이 보이지 않는다
     if (web > 0 && Hero.desk.end) Hero.desk.end(s.p >= web - 0.2);
   });
@@ -3508,3 +3510,24 @@ window.ticker = (() => {
 
 <script src="profile/flipwords.js"></script>
 <script src="profile/browse.js"></script>
+<template id="scrapbook-pages">
+<section class="scrap-shelf" aria-label="Karan’s scrapbook">
+  <div class="scrap-window">
+    <div class="scrap-binding" data-stage-ignore tabindex="0" role="group" aria-label="Life, between the lines" aria-describedby="scrap-help">
+      <div class="scrap-sheet">
+        <div class="scrap-face scrap-cover">
+          <span class="scrap-cover-label">The photo archive</span>
+          <strong>Life, between<br>the lines.</strong>
+          <span class="scrap-cover-subtitle">A scrapbook of small milestones</span>
+          <div class="scrap-collage" aria-hidden="true"></div>
+          <div class="scrap-cover-bottom"><span>Karan Kapur</span><span>Open scrapbook ＋</span></div>
+        </div>
+      </div>
+      <div class="scrap-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <span class="scrap-sr" id="scrap-help">Tap the cover to open. Swipe or use the arrow keys to turn pages. Press Escape to close.</span>
+  <span class="scrap-sr" role="status"></span>
+</section>
+</template>
+<script type="module" src="profile/scrapbook/launch.js?v=prints1"></script>

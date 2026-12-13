@@ -29,6 +29,7 @@
         const keepDestination = bounds && bounds.top < innerHeight / 2 && bounds.bottom > 88;
         if (visible && !keepDestination) history.replaceState(history.state, '', '#' + visible.id);
       }
+      dispatchEvent(new Event('portfolio:layout-reload'));
       location.reload();
     }, 250);
   };
