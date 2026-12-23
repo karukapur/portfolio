@@ -46,7 +46,8 @@ if (host && entries.length) {
     history.replaceState(pageState, '');
   }
   addEventListener('portfolio:layout-reload', () => {
-    if (!destination) return;
+    if (!destination || (!stage && (host.getBoundingClientRect().top > innerHeight / 2 ||
+      host.getBoundingClientRect().bottom < innerHeight / 2))) return;
     history.replaceState({ ...history.state, scrapbookPhoto: currentPhoto }, '', '#contact');
   });
 
@@ -171,6 +172,9 @@ if (host && entries.length) {
       const depth = Math.min(3, Math.max(0, last - i));
       sheet.style.transform = 'rotateY(' + angle + 'deg) translateZ(' + depth * 1.4 + 'px)';
       const front = sheet.firstElementChild, back = sheet.lastElementChild;
+      // Avoid mirrored paper when WebKit flattens nested 3D layers.
+      front.style.visibility = left ? 'hidden' : '';
+      if (back !== front) back.style.visibility = left ? '' : 'hidden';
       front.setAttribute('aria-hidden', String(left || i !== page || (i !== 0 && !front.hasAttribute('data-topic-page'))));
       if (back !== front) back.setAttribute('aria-hidden', String(!left || i !== page - 1 || !back.hasAttribute('data-topic-page')));
     }

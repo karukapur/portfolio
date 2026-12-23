@@ -201,7 +201,7 @@ export async function mountContactAvatar(host) {
     if (visible && !document.hidden) frame = requestAnimationFrame(tick);
   };
   resize();
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(() => requestAnimationFrame(resize)).observe(canvas);
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', sync);
   return { setVisible(value) { visible = value; sync(); } };

@@ -41,12 +41,6 @@
   .copy .intro { max-width: 240px; }
   .copy .intro .en { font-size: 16px; }
 }
-@media (max-width: 820px) {
-  .copy .hero-offer h1 { margin-bottom: 0; }
-  .hero-services, .hero-actions { display: none; }
-  .copy .intro { max-width: 21em; }
-  .copy .intro .en { font-size: 11.5px; line-height: 1.5; }
-}
 @media (min-width: 1921px) {
   .copy .hero-offer h1 { margin-bottom: calc(20px * var(--hs)); }
   .hero-services { font-size: calc(32px * var(--hs) - 2px); margin-bottom: calc(20px * var(--hs)); padding-inline-start: calc(16px * var(--hs)); }
@@ -85,11 +79,6 @@ html.stage-on body .web-info .wd-k img { display: block; flex: none; width: 20px
 html.stage-on body .web-info .wd-k:hover { background: #f5f4f7; color: #242331; }
 html.stage-on body .web-info .wd-k[aria-selected="true"] { background: #f0edf6; border-color: #ddd7e9; color: #353043; }
 html.stage-on body .web-info .wd-k:focus-visible { outline: 2px solid #77718f; outline-offset: -2px; }
-@media (max-width: 820px) {
-  html.stage-on body .web-info .wi-dock { display: none; bottom: max(16px, env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 32px); }
-  html.stage-on body .web-info.fw-selected .wi-dock, html.stage-on body .web-info.sustainability-selected .wi-dock { display: flex; }
-  html.stage-on body .web-info .wd-k { padding-inline: 12px; }
-}
 @media (prefers-reduced-motion: reduce) { html.stage-on body .web-info .wd-k { transition: none; } }
 html.stage-on .mb .mb-arrive { box-shadow: 0 8px 28px rgba(46,44,79,.18); }
 html.stage-on .web-note.is-cue { animation: none; }
@@ -288,7 +277,7 @@ html.stage-on .web-note.is-cue { animation: none; }
 }
 
 /* Keep scene copy clear of the badge and fixed controls on shallow desktops. */
-@media (min-width: 821px) and (max-height: 800px) {
+@media (min-width: 821px) and (max-height: 800px), (any-pointer: coarse) and (orientation: landscape) and (max-height: 880px) {
   html:is(.stage-on, .stage-preparing) .hero .hero-offer h1 { font-size: clamp(28px, 3vw, 38px); margin-top: 0; margin-bottom: 12px; }
   html:is(.stage-on, .stage-preparing) .hero-services { font-size: 18px; margin-bottom: 12px; }
   html:is(.stage-on, .stage-preparing) .hero-action { min-height: 44px; padding: 8px 14px; font-size: 16px; }

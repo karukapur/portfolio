@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <g id="report">
+      <rect width="158" height="206" rx="5" fill="currentColor"/>
+      <svg y="100" width="158" height="106" viewBox="0 0 240 160">
+        <path d="M0 60 65 20l53 34 54-33 68 29v110H0Z" fill="#b9cba5"/>
+        <path d="m0 94 80-45 56 30 56-39 48 21v99H0Z" fill="#8fa675"/>
+        <path d="m0 130 73-55 72 31 95-49v103H0Z" fill="#5b7b54"/>
+        <path d="m0 151 100-39 69 5 71-40v83H0Z" fill="#30513e"/>
+        <g fill="#244635"><path d="m126 111 8-27 8 27h-5v19h-6v-19Zm22 8 10-37 11 37h-7v21h-7v-21Zm26-15 12-43 12 43h-8v29h-8v-29Zm27-9 13-44 13 44h-8v33h-10V95Zm-95 36 6-21 7 21h-4v14h-5v-14Z"/></g>
+        <g fill="#173d2f"><path d="m155 153 12-40 12 40Zm24-9 15-51 15 51Zm26 12 18-61 17 61Zm-81 4 10-34 10 34Z"/></g>
+      </svg>
+    </g>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="1" dy="5" stdDeviation="5" flood-color="#183427" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" font-family="Arial, sans-serif" font-weight="bold" font-size="19">
+    <g transform="translate(65 34) rotate(-10) scale(.96)" color="#324939">
+      <use href="#report"/><text x="15" y="35" fill="white">Climate</text>
+    </g>
+    <g transform="translate(183 10) rotate(10) scale(.96)" color="#cbd8b8">
+      <use href="#report"/><text x="15" y="35" fill="#324939">Annual</text>
+    </g>
+    <g transform="translate(121 18)" filter="url(#shadow)" color="#f9f9ec">
+      <use href="#report"/>
+      <path d="M17 36Q14 16 38 15Q38 36 17 36M15 39L30 24" fill="none" stroke="#30513e" stroke-width="2"/>
+      <text x="14" y="62" fill="#244635">Sustainability<tspan x="14" dy="21">Report</tspan></text>
+    </g>
+  </g>
+</svg>

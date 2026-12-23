@@ -7,9 +7,6 @@ html.sustainability-work .site-header a:focus-visible { outline-color: var(--ink
 .sus-case-study[hidden] { display: none; }
 .sus-case-study:hover { text-decoration: underline; text-underline-offset: 5px; }
 .sus-case-study:focus-visible { outline: 2px solid #638951; outline-offset: 5px; }
-@media (max-width: 820px) {
-  html.stage-on body .web-info.sustainability-selected .wi-body { position: absolute; left: 7vw; top: 9vh; width: 84vw; max-width: none; max-height: 20vh; }
-}
 
 @font-face { font-family: 'Sustainability SUIT'; src: url('../fonts/SUIT-Medium.sub.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
 .sus-page { margin: 0; color: #172015; background: #fff; font: 500 1.35vw/1.4 'Sustainability SUIT', Arial, sans-serif; color-scheme: light; }

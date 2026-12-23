@@ -52,9 +52,6 @@ html.stage-on body .web-info.fw-selected .wi-tab[aria-selected="true"]::after { 
 .phone-power { top: 34%; height: 7%; }
 .project-page .experience.portrait-stage { padding: 0; border: 0; background: transparent; height: min(680px, 76svh); min-height: 0; }
 @media (max-width: 820px) {
-  html.stage-on body .web-info.fw-selected .wi-body { position: absolute; left: 7vw; top: 9vh; width: 84vw; gap: 0; max-width: none; max-height: 20vh; }
-  .mb-face > .fw-stage { top: 0; transform: none; }
-  .web-info .fw-notes { display: none; }
   .project-phone { height: 86%; transform: perspective(1400px) rotateX(4deg) rotateY(-12deg) rotateZ(4deg); }
   [data-project="flipwords"] .experience.fw-stage { min-height: 400px; }
   [data-project="edgesentry"] .experience.fw-stage { min-height: 400px; }

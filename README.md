@@ -1,6 +1,6 @@
 # Karan Kapur — portfolio
 
-Personal portfolio with a desktop 3D badge, career cards and interactive Work displays. Mobile screens (up to 820px), primary-touch devices in either orientation, desktop windows below 600px tall, reduced motion and unavailable animation dependencies use a scrolling document layout. Project pages live at `profile/project.html?id=<project-id>`.
+Personal portfolio with a desktop 3D badge, career cards and interactive Work displays. Phones and portrait touch tablets use the pull-down badge, swipeable Experience and Work decks, and interactive scrapbook. Landscape touch devices use the desktop stage from 960 × 600 CSS pixels. Narrow windows up to 820px use the touch layout with any input. Reduced motion keeps the decks with instant transitions on compact screens. Larger screens use a static reading layout when motion is reduced, the window is too short, or animation dependencies are unavailable. Project pages live at `profile/project.html?id=<project-id>`.
 
 ## Run and edit
 
@@ -24,7 +24,9 @@ HTML inside `portfolio:` comment markers and attributes marked `data-portfolio-*
 | `index.html` | Homepage, 3D scenes, badge physics and navigation |
 | `profile/portfolio.js` | Shared personal/project data and derived selections, links and labels |
 | `profile/layout.js` | Input/viewport layout selection, debounced mode changes and resize scheduling |
-| `profile/browse.js`, `profile/browse.css` | Scrolling project index, About, experience and contact |
+| `profile/browse.js`, `profile/browse.css` | Experience and Work cards, touch styling and desktop fallback |
+| `profile/touch.js` | Badge pull, deck navigation, gestures and reading position |
+| `profile/scrapbook/` | Shared cover, page turns, photos and reading state |
 | `profile/project.html`, `profile/project-experiences.js` | Case-study pages and interactive illustrations |
 | `profile/theme.css` | Shared typography, palette and project styling |
 | `profile/flipwords.js`, `profile/flipwords.css` | Image and video previews shared by Work and project pages |
@@ -71,14 +73,18 @@ pausing. Device pixel ratio 2 was checked with CPU slowed 4× and network set to
 200 KB/s download and 100 KB/s upload. These are lab checks, not real-device or field measurements.
 Safari/iOS, Firefox, native browser zoom, and the affected physical monitor still need confirmation.
 
-For repeatable viewport screenshots and assertions, install Playwright outside this buildless
+For repeatable viewport screenshots and assertions, install Playwright with Chromium and WebKit outside this buildless
 repository and run the following with the local server running:
 
 ```sh
 NODE_PATH=/path/to/node_modules node scripts/verify-responsive.cjs
+NODE_PATH=/path/to/node_modules node scripts/verify-touch.cjs
+NODE_PATH=/path/to/node_modules node scripts/verify-gestures.cjs
 ```
 
-The script uses Playwright's installed Chromium by default. `PORTFOLIO_CHROMIUM` can select
+The touch and gesture suites save browser captures under `artifacts/responsive/touch` and `artifacts/responsive/gestures`. The touch matrix uses 2× and 3× device pixel ratios and saves CSS-sized images. WebKit landscape tablet scenes use Playwright's screencast frames so the 3D layers remain visible. The gesture suite uses Chromium touch events and WebKit taps and pointer drags.
+
+The desktop suite uses Playwright's installed Chromium by default. `PORTFOLIO_CHROMIUM` can select
 an existing Chromium executable, `PORTFOLIO_URL` selects the preview URL, and
 `PORTFOLIO_QA_OUTPUT` selects an artifact directory (default: the system temporary directory).
 The ordinary content/unit checks remain dependency-free.

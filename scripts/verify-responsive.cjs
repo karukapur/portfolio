@@ -84,7 +84,7 @@ const sizes = [[821,600],[821,720],[1024,701],[1101,761],[1024,600],[1280,720],[
         for (const id of ['projects', 'experience', 'contact']) {
           await page.locator(`.site-header a[href="#${id}"]`).click();
           const top = await page.locator(`#${id}`).evaluate(el => el.getBoundingClientRect().top);
-          assert(top >= 60 && top < height - 44, `${label}: ${id} obscured by header`);
+          assert(touch ? Math.abs(top) < 2 : top >= 60 && top < height - 44, `${label}: ${id} obscured by header`);
         }
         await page.screenshot({ path: path.join(output, `${label}-contact.png`) });
       }

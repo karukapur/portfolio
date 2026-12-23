@@ -20,9 +20,9 @@
 <link rel="apple-touch-icon" href="profile/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="profile/scrapbook/cover.css?v=archive1">
+<link rel="stylesheet" href="profile/scrapbook/cover.css?v=archive2">
 <link rel="stylesheet" href="profile/scrapbook/pages.css?v=prints1">
-<script src="profile/layout.js?v=archive1"></script>
+<script src="profile/layout.js?v=touch1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -236,7 +236,6 @@ html.web-using .stn{opacity:0;pointer-events:none}   /* 맥북 화면을 써 보
 #sort[aria-pressed="true"] svg{color:var(--ink-2)}
 #sort .i-scatter,#sort[aria-pressed="true"] .i-grid{display:none}
 #sort[aria-pressed="true"] .i-scatter{display:block}
-@media (max-width:820px){.cg-t{display:none}.cg-b{padding:0 8px}}
 /* Card hints follow the selected card: first dragging/flipping, then its project link. */
 .ctips{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
 .ctips.on{opacity:1}
@@ -252,7 +251,6 @@ html.web-using .stn{opacity:0;pointer-events:none}   /* 맥북 화면을 써 보
 .ct-tag svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ct-2{padding-left:14px}
 .ctips:not(.s2) .ct-2,.ctips.s2 :is(.ct-throw,.ct-dot,.ct-1){display:none}
-@media (max-width:820px){.ctips{display:none}}
 @media (prefers-reduced-motion:reduce){.ctips{transition:none}}
 @media (prefers-reduced-motion:reduce){.cg-b{transition:none}}
 /* 더미 상자 자체는 누르기를 받지 않는다(카드만 받는다): 3D 무대의 375급에서 빈 더미 영역이 위의 정렬 버튼·글 줄 클릭까지 가로챘다 */
@@ -260,7 +258,6 @@ html.web-using .stn{opacity:0;pointer-events:none}   /* 맥북 화면을 써 보
 .pile>.pc{pointer-events:auto}
 .pc{position:absolute;left:0;top:0;width:var(--cw);transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
 .pc.held{cursor:grabbing}
-@media (pointer:coarse){.pc{touch-action:pan-y}}   /* 터치: 세로로 밀면 페이지가 내려가고, 옆·대각선으로 밀면 카드를 던진다 */
 .pc:focus-visible .front,.pc:focus-visible .back{outline:2px solid var(--dot);outline-offset:3px}
 .flip{position:relative;transform-style:preserve-3d}
 .f{border-radius:18px;padding:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;
@@ -323,22 +320,6 @@ html.stage-held .peek{visibility:hidden}   /* 맥북을 써 보는 동안 */
 .tmeta a{display:inline-flex;align-items:center;gap:7px}
 .ig{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
 
-@media (max-width:820px){
-  .table{height:100svh;min-height:560px}
-  .tbar{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-
-  .tfoot{--pl:max(20px,env(safe-area-inset-left,0px));--pr:max(20px,env(safe-area-inset-right,0px));--pb:calc(40px + env(safe-area-inset-bottom,0px))}
-  .tmeta{left:calc(var(--pl) + var(--mk,0px) + 16px)}
-  .pile{--cw:min(36vw,170px,24svh)}
-
-  html.stage-on .pile{--cw:min(52vw,26svh,240px)}
-  html.stage-on .pc.away{visibility:hidden;pointer-events:none}
-  html.stage-on .tmark{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto;transform:none;line-height:.86}
-  html.stage-on .tmeta{left:var(--pl)}
-  .back{padding:12px 10px 9px}
-  .back .sub{display:none}
-  .back .row,.back .ft{font-size:9px;letter-spacing:.06em}   /* 화면에서 9px 아래로 내리지 않는다(10-21 점검). 모바일 세로 책상은 배율 1 */
-}
 /* 터치 기기: 카드 면의 빛줄기(soft-light 혼합)를 끈다. 3D 무대에서 카드 19장의 혼합 합성이 휴대폰을 버벅이게 했다(10-21 측정). 테두리 무지개는 멈춘 채 남는다 */
 @media (pointer:coarse){.f::after{display:none}}
 /* 층 수 줄이기(10-21 측정, 층 정리 비용이 카드 3D 층 수에 비례. 터치 기기에 먼저 넣고, 10-21 조율 배정으로 데스크톱에도). 늘 붙어 있던 will-change를 풀고,
@@ -347,7 +328,6 @@ html.stage-held .peek{visibility:hidden}   /* 맥북을 써 보는 동안 */
   html.stage-on .pc{will-change:auto}
   html.stage-on .pc:not(.live),html.stage-on .pc:not(.live) .flip{transform-style:flat}
   html.stage-on .pc:not(.live) .back{display:none}
-  html.stage-on .pc.off{visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce){
   .table{height:auto;padding:96px max(24px,env(safe-area-inset-right,0px)) 48px max(24px,env(safe-area-inset-left,0px))}
@@ -372,24 +352,6 @@ html.stage-held .peek{visibility:hidden}   /* 맥북을 써 보는 동안 */
 .copy .mark{grid-column:1 / -1;grid-row:5;margin:0;font-family:var(--f-disp);font-weight:500;font-size:14vw;line-height:.78;letter-spacing:-.055em;
   color:var(--soft);white-space:nowrap;width:max-content;justify-self:start}
 .copy .mark .mk{display:inline-block;text-align:center;transform-origin:50% 80%}   /* 글자 칸 폭은 hero.js가 기본 굵기 폭으로 고정한다(굵어져도 줄이 출렁이지 않게) */
-@media (max-width:820px){
-  /* Mobile badge scale and rope length follow the title and two-line name measured by the hero script. */
-  .stage{min-height:max(540px,100svh)}
-  .copy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto auto;
-    padding:calc(22px + env(safe-area-inset-top,0px)) 20px calc(72px + env(safe-area-inset-bottom,0px))}   /* 아래 72px: 작업 카드 더미(.peek)가 글에 걸리지 않게 */
-
-  .copy h1{grid-column:1;grid-row:2;margin-top:12px;font-size:24px;max-width:none;justify-self:start}
-  .copy .mark{grid-row:4;margin:0 -20px 16px;justify-self:start}
-  .copy .mark:not(.mfit) .mk.sp{display:block;height:0}   /* 이름 사이 빈칸에서 줄을 나눈다(두 줄). hero.js가 글자 폭을 재는 동안(.mfit)은 한 줄 */
-  .copy .intro{grid-column:1;grid-row:5;justify-self:start;max-width:21em;margin:0 0 8px;font-size:11.5px}
-  .copy .meta{grid-column:1;grid-row:6;justify-self:start;margin:0}
-  .copy .intro .ko{display:none}   /* 좁은 화면에선 영문 소개만 남긴다 */
-  .copy .intro .en{font-size:11.5px;line-height:1.5;color:var(--ink-2)}
-  .card3d{top:calc(70.8px * var(--ks,.68));scale:var(--ks,.68);transform-origin:150px 0;--card-sm:calc(9.1px / var(--ks,.68))}   /* 명함 작은 글: 9.1px ÷ 축소율 */
-  .ring,.clasp{scale:var(--ks,.68)}
-}
-/* 짧은 세로 화면(SE 등 667 높이): 소개 글을 빼서 그 높이를 사원증에 준다(상태 한 줄은 남긴다) */
-@media (max-width:820px) and (max-height:719px){ .copy .intro{display:none} }
 /* Above 1920px, --hs scales the badge, rope and text with viewport width.
    tan(atan2()) converts the length ratio into a unitless number. */
 @media (min-width:1921px){
@@ -412,7 +374,6 @@ html.stage-on body{position:fixed;inset:0;width:100%}
 /* 바탕은 투명: 톤 전환(Stage.tone)이 body 배경색 한 곳에 쓰는 색이 그대로 비친다 */
 html.stage-on #stage-root{position:fixed;inset:0;height:100vh;height:100dvh;touch-action:none;
   perspective:1200px;perspective-origin:50% 50%}
-@media (max-width:820px){html.stage-on #stage-root{perspective:820px}}
 /* 카메라 하나만 움직인다. 조상에는 opacity·filter·overflow·clip-path·mix-blend-mode를 걸지 않는다(3D 평면화 방지) */
 html.stage-on .stage-camera{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(0,50dvh,0)}
 
@@ -446,7 +407,7 @@ html.stage-on .mb-back{transform:rotateY(180deg) translateZ(1px)}
 html.stage-on .mb-screen{position:absolute;left:var(--bz);top:var(--bz);width:var(--wi);height:var(--hi);overflow:hidden;background:#000}
 html.stage-on .mb-strip{position:absolute;inset:0;display:flex;gap:var(--gap)}
 html.stage-on .mb-pane{position:relative;flex:none;width:100%;height:100%;background:#000}
-/* Iframes render at 1728px (1280px on mobile), scaled to the display by --ls. */
+/* Iframes render at 1728px, scaled to the display by --ls. */
 html.stage-on .mb-pane iframe{position:absolute;left:0;top:0;width:calc(100% / var(--ls,1));height:calc(100% / var(--ls,1));transform:scale(var(--ls,1));transform-origin:0 0;border:0;display:block;background:#fff}
 html.stage-on .mb-pane.is-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#111216;color:var(--nt-ink)}
 html.stage-on .mb-off-name{margin:0;font:500 clamp(32px,4vw,56px)/1 var(--f-disp);letter-spacing:-.03em}
@@ -476,19 +437,6 @@ html.stage-on .web-note.is-cue{animation:webNoteCue 1.6s cubic-bezier(.3,0,.2,1)
 /* 불러오는 동안의 화면은 꺼진 맥 화면(검정). 문서가 뜨면 짧게 켜진다 */
 html.stage-on .mb-pane iframe{transition:opacity .35s ease-out}
 html.stage-on .mb-pane iframe.is-loading{opacity:0}
-/* Mobile exploration expands the screen in place; the close control stays fixed to the viewport. */
-html.stage-on .mb.fs .mb-screen{z-index:6}
-.web-close{display:none}
-@media (max-width:820px){
-  html.stage-on .web-close{display:grid;place-items:center;position:fixed;z-index:47;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);
-    width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(11,11,16,.62);color:#fff;cursor:pointer;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 .5px rgba(255,255,255,.18);
-    opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
-  html.stage-on.web-fs .web-close{opacity:1;visibility:visible;transition:opacity .25s ease-out .3s,visibility 0s}
-  html.stage-on .web-close svg{width:14px;height:14px}
-  html.stage-on .web-close:focus-visible{outline:2px solid var(--soft-text);outline-offset:2px}
-  html.stage-on.web-fs :is(.peek,.totop){visibility:hidden}
-}
 
 
 html.stage-on .mb{--t:calc(var(--wi,1000px) * .03)}
@@ -518,14 +466,6 @@ html.stage-on body .web-info .wi-go:hover{color:var(--nt-ink);text-decoration-co
 html.stage-on body .web-info .wi-go:focus{outline:none}
 html.stage-on body .web-info .wi-go:focus-visible{outline:2px solid var(--nt-2);outline-offset:3px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){html.stage-on body .web-info :is(.wi-tab,.wi-go){transition:none}}
-@media (max-width:820px){
-
-  html.stage-on body .web-info{padding:var(--txt-top,60dvh) 20px 0}
-  html.stage-on body .web-info .wi-body{position:static;width:auto;height:auto}
-  html.stage-on body .web-info .wi-body{margin-top:12px;gap:12px}
-  html.stage-on body .web-info :is(.wi-meta,.wi-more,.wi-dock){display:none}
-  html.stage-on body .web-info .wi-name{margin:0}
-}
 
 /* The arrival hint scales with the display and disappears after the first exploration in a session. */
 html.stage-on .mb .mb-arrive{--u:calc(var(--hi,792px) / 474);position:absolute;left:50%;top:86.7%;z-index:3;transform:translateX(-50%);margin:0;pointer-events:none;
@@ -573,14 +513,6 @@ html.stage-on .mb .mb-arrive svg{width:calc(16 * var(--u));height:calc(16 * var(
 .end-info .ei-mark{margin-top:-.063em}
 .end-info .ei-mark .mk{display:inline-block;text-align:center;transform-origin:50% 80%}
 .end-info .ei-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:820px){
-  .end-info{padding:0 20px calc(22px + env(safe-area-inset-bottom,0px))}
-  .end-info .ei-up{flex-direction:column;align-items:flex-start;gap:16px}
-  .end-info .ei-dn{flex-wrap:wrap;row-gap:12px}
-  .end-info .ei-list{flex-direction:column;gap:10px}
-  .end-info .ei-item{grid-template-columns:84px auto;align-items:baseline;gap:0}
-  .end-info .ei-v{font-size:15px}
-}
 html:not(.stage-on) .end-info{display:none}
 @media (prefers-reduced-motion:reduce){.end-info .ei-a{transition:none}}
 </style>
@@ -724,7 +656,7 @@ const WORK_PROJECTS = PORTFOLIO.selectedProjects;
         alias: PORTFOLIO.selectedIds.concat('projects') },
       { name: 'end', hash: 'contact' },              // 맺음(기존 #contact 유지)
     ],
-    split: null,             // 구간 안 일부 범위만 다른 스크롤 거리로: [[시작 p, 끝 p, 화면 수], …]. 모바일 책상 내려가기·모으기 뒤 숨(world.js가 정한다). 나머지는 seg 빠르기
+    split: null,
     // Scroll distance in viewport heights per station interval.
     seg: [2.2, 2.5, 2.5],
     notchGain: 1.5,          // 노치 휠 한 칸(약 100px)을 진행값으로 적분할 때의 배율. 빠지면 노치 입력이 NaN이 되어 버려진다(10-21 발견)
@@ -982,7 +914,7 @@ const WORK_PROJECTS = PORTFOLIO.selectedProjects;
   const camEl = document.querySelector('.stage-camera'), wallEl = document.querySelector('.stage-camera > .wall');
   const camera = {
     th: 0, Tx: 0, Ty: 0, Tz: 0, d: 0, setThisFrame: false, _css: '',
-    P(){ return innerWidth <= 820 ? 820 : 1200; },
+    P(){ return 1200; },
     set(c){
       Object.assign(camera, c); camera.setThisFrame = true;
       const P = camera.P(), d = camera.d || P;
@@ -1054,30 +986,24 @@ window.ticker = (() => {
 })();
 (() => {
   // 큰 워드마크(첫 화면 이름, 작업 구역 제목)를 실제 글자 폭으로 재서 좌우 여백 안에 꼭 맞춘다
+  if (!window.Stage?.enabled) return;
   const marks = [...document.querySelectorAll('.copy .mark, .tfoot .tmark')];
   const fit = () => marks.forEach(mark => {
     mark.style.fontSize = '100px';
-    if (mark.classList.contains('tmark') && innerWidth <= 820 && document.documentElement.classList.contains('stage-on')) {
-      // 모바일 세로 책상: 제목은 책상 위 끝에 가로로 눕힌다(4-cards.css). 좌우 여백 안 폭에 맞추고, 세운 두께(--mk)는 쓰지 않는다
-      const box = mark.parentElement, avail = box.clientWidth - 2 * mark.offsetLeft;   // 왼쪽 여백(--pl, left로 이미 계산됨)을 오른쪽에도 둔다
-      mark.style.fontSize = (100 * avail / mark.scrollWidth).toFixed(2) + 'px';
-      box.style.setProperty('--mk', '0px'); return;
-    }
     if (mark.classList.contains('tmark')) {
       // 작업 구역 제목은 세워 놓았다(2-table.css): 책상 높이에서 아래 여백과 위 버튼 줄 자리를 뺀 길이에 맞추고, 세운 두께를 --mk로 알린다
-      const box = mark.parentElement, avail = box.clientHeight - parseFloat(getComputedStyle(mark).bottom) - (innerWidth <= 820 ? 84 : 104);   // bottom은 계산된 px(--pb)
+      const box = mark.parentElement, avail = box.clientHeight - parseFloat(getComputedStyle(mark).bottom) - 104;   // bottom은 계산된 px(--pb)
       mark.style.fontSize = (100 * avail / mark.scrollWidth).toFixed(2) + 'px';
       box.style.setProperty('--mk', mark.offsetHeight + 'px'); return;
     }
-    // 첫 화면 이름: 데스크톱은 좌우 여백 안, 세로 화면(820 이하, 10-21 대표님 「화면 끝까지 채우게」)은 여백 없이 화면 폭 그대로(5-hero-layout.css가 바깥으로 뺀다). 세로 화면은 두 줄 중 넓은 「Karan」 기준
-    const cs = getComputedStyle(mark.parentElement), avail = mark.parentElement.clientWidth - (innerWidth <= 820 ? 0 : parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight));
+    const cs = getComputedStyle(mark.parentElement), avail = mark.parentElement.clientWidth - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight));
     mark.style.fontSize = (100 * avail / mark.scrollWidth).toFixed(2) + 'px';
     mark.dispatchEvent(new Event('mk-fit'));   // 이름 높이가 바뀌면 hero.js가 목줄 길이를 다시 잰다
   });
   fit(); addEventListener('resize', PortfolioLayout.schedule(fit)); if (document.fonts) document.fonts.ready.then(fit);
   marks.forEach(m => m.addEventListener('mk-split', fit));   // hero.js가 이름을 글자 칸으로 나눈 뒤(세로 화면은 두 줄) 다시 맞춘다
   // 책상 높이는 table.js가 나중에 정한다(무대: 화면 한 장, 모바일 1.2장). 높이가 바뀌면 세운 제목을 다시 맞춘다
-  if (window.ResizeObserver) { let h = 0; const box = document.querySelector('.tfoot'); if (box) new ResizeObserver(() => { if (box.clientHeight !== h) { h = box.clientHeight; fit(); } }).observe(box); }
+  if (window.ResizeObserver) { let h = 0; const box = document.querySelector('.tfoot'); if (box) new ResizeObserver(PortfolioLayout.schedule(() => { if (box.clientHeight !== h) { h = box.clientHeight; fit(); } })).observe(box); }
 })();
 </script>
 <script>
@@ -1111,9 +1037,6 @@ window.ticker = (() => {
   else peekState();
   peek.addEventListener('click', () => STAGE ? Stage.go(Math.min(Stage.config.stations.length - 1, Math.floor(Stage.state.p + 0.04) + 1), { sec: 3.2, ease: 'glide' }) : work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
   const N = ITEMS.length;
-  // 모바일 세로 책상(10-21 대표님 선택, 16_모바일_연출 3항): 무대 + 820 이하. 데스크톱 흩뿌림·조작은 그대로다
-  const MOB = () => STAGE && innerWidth <= 820;
-  const FEAT = new Set([0, 1, 4]);                  // Featured cards in the compact layout.
   const hasKo = s => /[가-힣]/.test(s), pad = n => String(n).padStart(2, '0');
   const esc = PORTFOLIO.escapeHtml;
   const ARROW = '<svg viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1139,7 +1062,7 @@ window.ticker = (() => {
     pile.appendChild(el);
     return { el, flipEl: el.firstElementChild, back: el.querySelector('.back'), links: [...el.querySelectorAll('.back a')], i,
              j1: ((i * 37) % 11 - 5) / 5,
-             x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, lift: 0, fl: 0, flT: 0, flV: 0, peekT: 0, hov: 0, hside: 1, sz: 1 };
+             x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, lift: 0, fl: 0, flT: 0, flV: 0, peekT: 0, hov: 0, hside: 1 };
   });
   let order = cards.slice().reverse();               // 뒤에 있을수록 위
   const restack = () => order.forEach((o, k) => { o.el.style.zIndex = k + 1; });
@@ -1161,52 +1084,29 @@ window.ticker = (() => {
   if (reduce) { cards.forEach(c => c.el.addEventListener('click', ev => { if (!ev.target.closest('a')) setFlip(c, !c.flT); })); sortBtn.hidden = true; return; }
 
   // 테이블 크기
-  let TW = 0, TH = 0, cw = 200, ch = 260, mobile = false, BAR = 80, FOOT = 0;
+  let TW = 0, TH = 0, cw = 200, ch = 260, BAR = 84, FOOT = 0;
   const tfoot = table.querySelector('.tfoot');
   const measure = () => {
-    mobile = innerWidth <= 820; BAR = mobile ? 64 : 84;
     cw = cards[0].el.offsetWidth || cw; ch = cards[0].el.offsetHeight || ch;
     TW = table.clientWidth; TH = table.clientHeight; FOOT = (() => { const m = tfoot.querySelector('.tmeta'); return m ? TH - m.offsetTop + 8 : 0; })();   // 아래 작은 글 줄까지(제목은 세워 왼쪽에 있다)
-    // 모바일 세로 책상: 카드는 모두 같은 크기(10-21 대표님 「카드 크기 제각각」 반려로 1.3배·0.94~1.04 변주를 없앰. 변주는 기울기·겹침·자리로만). 카드 위에서 시작한 손가락도 먼저 무대 스크롤이 받고, 끌기·길게 누르기로 정해질 때 카드가 가져간다
-    const m = MOB();
-    cards.forEach(c => { c.sz = 1; c.el.toggleAttribute('data-stage-ignore', !m); });
+    cards.forEach(c => { c.el.toggleAttribute('data-stage-ignore', true); });
   };
   // 자리 계산: 흩기 = 테이블 전체에 느슨하게 흩은 자리, 정렬 = 번호순 격자(테이블이 그 높이만큼 길어진다)
   let seed = 0;
   const rnd = (i, s) => { const x = Math.sin(i * 127.1 + (s + seed * 7) * 311.7) * 43758.5453; return x - Math.floor(x); };
-  // 모바일 세로 구도(10-21 대표님: 평면 시안 반려, 같은 3D 무대에 세로 화면 배치. 19_모바일_세로구도): 책상은 세로 화면 한 장이고,
-  // 카드는 적게(6~8장) 크게 놓는다. 나머지는 책상에 두지 않고(.away), 섞기를 누르면 다음 묶음이 나온다(여러 번 섞으면 19장을 다 본다).
-  // 두 갈래로 엇갈려 놓고 갈래마다 아래로 겹쳐 내려간다. 가로 흔들림·겹침·기울기를 카드마다 달리 해 격자로 읽히지 않게 한다(크기는 모두 같다)
-  const MPERM = [...FEAT, ...cards.map(c => c.i).filter(i => !FEAT.has(i)).sort((a, b) => rnd(a, 31) - rnd(b, 31))];
-  let mobSet = null;
-  const mobCount = () => { const mk = tfoot.querySelector('.tmark'), top = mk ? mk.offsetTop + mk.offsetHeight : BAR + 60, room = TH - top - FOOT;
-    return Math.max(6, Math.min(8, 2 * Math.floor(room / (ch * 0.75)))); };
-  // 지금 책상에 놓을 묶음을 정해 둔다(섞을 때마다 다음 묶음). 놓지 않는 카드는 감추고, 쌓는 순서에서 맨 아래로 보낸다
-  const setAway = () => {
-    if (!MOB()) { if (mobSet) { mobSet = null; cards.forEach(c => { c.el.classList.remove('away'); c.el.tabIndex = 0; }); } return; }
-    const n = mobCount(), at = (seed * n) % N; mobSet = new Set(Array.from({ length: n }, (_, k) => MPERM[(at + k) % N]));
-    cards.forEach(c => { const a = !mobSet.has(c.i); c.el.classList.toggle('away', a); c.el.tabIndex = a ? -1 : 0; });
-    order = [...order.filter(c => !mobSet.has(c.i)), ...order.filter(c => mobSet.has(c.i))]; restack();
-  };
-  const onDesk = c => !mobSet || mobSet.has(c.i);
   const scatterSpots = () => {
-    // 모바일 세로 구도: 책상 위 묶음(L)만 흩는다. 감춘 카드는 더미 자리에 둔다. 「Selected Work」는 위에 가로로 인쇄되어 있어 그 아래에서 시작한다
-    const mob = MOB(); setAway();
-    const L = cards.filter(onDesk).map(c => c.i);
+    const L = cards.map(c => c.i);
     // 손으로 던진 듯이: 카드마다 후보 자리를 몇 곳만 뽑아 그중 덜 붐비는 곳을 고른다(후보가 적어 가끔 뭉치고 빈다).
     // 두 카드가 겹치는 넓이는 45% 안, 한 카드를 덮는 넓이의 합은 60% 안이라 어느 그림이든 40% 이상 보인다.
     // 위쪽 BAR는 비우고 아래는 워드마크 위까지 화면 끝까지 흩는다(10-21 대표님: 글자 위로도 지나가게)
-    const hang = mobile ? cw * 0.15 : 0;   // 좁은 화면은 카드가 양옆으로 15%까지 걸쳐 나가게 해서 겹침을 줄인다
-    // 왼쪽에는 세운 「Selected Work」가 있다: 쉬는 자리는 그 오른쪽에서 시작한다(좁은 화면은 카드 폭의 30%까지 걸친다). 던지면 그 위로도 지나간다
     const mk = tfoot.querySelector('.tmark'), mkR = mk ? mk.offsetLeft + mk.offsetHeight : 0;
-    const xMin = mob ? cw * 0.5 - hang : Math.max(cw * 0.5 + 6 - hang, mkR + cw * (mobile ? 0.2 : 0.5) + 10), xMax = Math.max(xMin, TW - cw * 0.5 - 6 + (mobile ? hang : -104));   // 넓은 화면은 오른쪽 정거장 점(오른쪽 10px + 28px) 앞에서 40px 넘게 떨어져 멈춘다(10-30 대표님 「점 쓰기 불편」, 전에는 카드 폭의 12%만큼 화면 밖으로 걸쳤다)
-    const yMin = mob && mk ? mk.offsetTop + mk.offsetHeight + ch * 0.5 + 10 : BAR + ch * 0.5 + 4, yMax = Math.max(yMin, TH - ch * 0.5 - (mob ? FOOT - 4 : 6));
-    const OV = mob ? 0.5 : 0.45, CV = mob ? 0.65 : 0.6, TRY = mob ? 14 : 5;   // 모바일은 큰 카드 몇 장이라 조금 더 겹치고, 후보를 더 뽑아 고르게 놓는다
+    const xMin = Math.max(cw * 0.5 + 6, mkR + cw * 0.5 + 10), xMax = Math.max(xMin, TW - cw * 0.5 - 110);
+    const yMin = BAR + ch * 0.5 + 4, yMax = Math.max(yMin, TH - ch * 0.5 - 6);
+    const OV = 0.45, CV = 0.6, TRY = 5;
     const ov = (a, b) => Math.max(0, cw - Math.abs(a.x - b.x)) * Math.max(0, ch - Math.abs(a.y - b.y)) / (cw * ch);
     // 명함이 쉬는 귀퉁이(hero.js Hero.desk.spot, 벽 층 왼쪽 기준 x·책상 깊이 z = 테이블 y)는 비운다: 명함 한 장(카드의 1.04배)에 여백을 더한 사각형
     const sp = window.Hero && Hero.desk && Hero.desk.spot, nx = sp ? sp.x - table.offsetLeft : -1e6, ny = sp ? sp.z : -1e6;
-    const nw = mob ? cw * 0.6 + 12 : cw * 1.04 * 0.5 + 30, nh = mob ? cw * 0.8 + 12 : ch * 1.04 * 0.5 + 30;   // 여백 30: 카드 기울기(±6°)로 모서리가 나가는 만큼.
-    // 모바일 세로 구도는 명함이 화면 안 아래 가운데에 크게 기울어 놓인다(card-drop 실측, 390에서 세로 323px = 카드 폭의 1.6배)
+    const nw = cw * 1.04 * 0.5 + 30, nh = ch * 1.04 * 0.5 + 30;   // 여백 30: 카드 기울기(±6°)로 모서리가 나가는 만큼.
     const onCard = p => Math.max(0, nw + cw / 2 - Math.abs(p.x - nx)) * Math.max(0, nh + ch / 2 - Math.abs(p.y - ny)) / (cw * ch);
     const placeOrder = L.map(i => [rnd(i, 8), i]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
     const spots = new Array(N), placed = [], cover = [];
@@ -1222,8 +1122,8 @@ window.ticker = (() => {
           if (cover[m] + o > CV) bad += cover[m] + o - CV;          // 이미 놓인 카드가 너무 가려지지 않게
         });
         const mine = placed.reduce((s, q) => s + ov(p, q), 0);
-        if (mine > CV) bad += mine - CV;                                 // 새 카드도 40%(모바일 35%) 이상 보이게
-        bad += Math.max(0, onCard(p) - (mob ? 0.35 : 0)) * 3;            // 명함 자리에는 내려앉지 않는다(모바일은 명함이 화면 아래를 넓게 차지해, 책상 위 더미처럼 명함 아래로 3분의 1까지 깔릴 수 있다)
+        if (mine > CV) bad += mine - CV;
+        bad += onCard(p) * 3;
         const score = (n ? dmin : 0) - bad * 20 + rnd(i * 41 + k, 3) * 0.01;   // 조건을 지키는 후보 중 가장 먼 곳
         if (score > bestScore) { bestScore = score; best = p; }
       }
@@ -1245,9 +1145,7 @@ window.ticker = (() => {
       if (!moved) break;
     }
     // 그래도 명함 자리에 걸친 카드는 덜 걸친 축 방향으로 밀어 낸다(막히면 다른 축으로)
-    cards.forEach(c => { if (!spots[c.i]) spots[c.i] = { x: TW / 2, y: pileY(), r: 0, away: 1 }; });   // 감춘 카드: 더미 자리
     spots.forEach(s => {
-      if (s.away || mob) return;   // 모바일은 밀어 내지 않는다: 위로 밀면 「Selected Work」를 덮었다(10-21 card-drop 캡처)
       const ox = nw + cw / 2 - Math.abs(s.x - nx), oy = nh + ch / 2 - Math.abs(s.y - ny); if (ox <= 0 || oy <= 0) return;
       const tx = s.x + (s.x < nx ? -ox : ox), ty = s.y + (s.y < ny ? -oy : oy), okx = tx >= xMin && tx <= xMax, oky = ty >= yMin && ty <= yMax;
       if ((ox <= oy && okx) || !oky) s.x = Math.min(xMax, Math.max(xMin, tx)); else s.y = ty;
@@ -1264,44 +1162,40 @@ window.ticker = (() => {
     });
     // 대체로 아래쪽 자리가 위에 오되, 쌓일 순서에 무작위를 섞어 가지런하지 않게. 자리 순서(seq)만 정해 두고
     // 실제 쌓기는 나눠 줄 때 한 장씩 올린다(한꺼번에 다시 쌓으면 밑장이 먼저 튀어나오는 것처럼 보인다)
-    const zk = c => onDesk(c) ? spots[c.i].y + (rnd(c.i, 10) - 0.5) * ch * 0.9 : -1e9;
+    const zk = c => spots[c.i].y + (rnd(c.i, 10) - 0.5) * ch * 0.9;
     spots.zc = cards.slice().sort((a, b) => zk(a) - zk(b)); spots.seq = spots.zc.map(c => spots[c.i]);
     return spots;
   };
   const gridSpots = (k = 1) => {
     const cwk = cw * k, chk = ch * k;
     // 격자가 놓이는 띠: 세운 「Selected Work」 오른쪽부터, 명함(오른쪽 귀퉁이) 왼쪽까지. 폭 제한을 푼 뒤 격자가 왼쪽 끝부터 깔려 워드마크를 덮고 명함이 3행을 가렸다(10-21 대표님)
-    let xL = 24, xR = TW - 24 - (STAGE && !MOB() ? 80 : 0);   // 데스크톱은 오른쪽 정거장 점 자리를 비운다
-    if (STAGE && !MOB()) {
+    let xL = 24, xR = TW - 24 - (STAGE ? 80 : 0);   // 데스크톱은 오른쪽 정거장 점 자리를 비운다
+    if (STAGE) {
       const mk = tfoot.querySelector('.tmark'); if (mk) xL = Math.max(xL, mk.offsetLeft + mk.offsetHeight + 24);
       const sp = window.Hero && Hero.desk && Hero.desk.spot; if (sp) { const nx = sp.x - table.offsetLeft; if (nx < TW / 2) xL = Math.max(xL, nx + cw * 1.04 * 0.5 + 20); else if (nx < TW + cw) xR = Math.min(xR, nx - cw * 1.04 * 0.5 - 20); }   // 명함이 왼쪽 귀퉁이면(데스크톱, 10-30) 격자는 명함 오른쪽에서 시작한다
     }
-    const gap = (mobile ? 14 : 28) * k, cols = Math.max(2, Math.floor((xR - xL + gap) / (cwk + gap))), w = cols * cwk + (cols - 1) * gap;
+    const gap = 28 * k, cols = Math.max(2, Math.floor((xR - xL + gap) / (cwk + gap))), w = cols * cwk + (cols - 1) * gap;
     const x0 = xL + Math.max(0, (xR - xL - w) / 2) + cwk / 2;
-    // 모바일 세로 구도: 책상 위 묶음만 번호순으로 놓는다(감춘 카드는 더미 자리). 위쪽은 가로로 인쇄한 「Selected Work」 아래에서 시작한다
-    const L = cards.filter(onDesk), mk = MOB() && tfoot.querySelector('.tmark'), y0 = mk ? mk.offsetTop + mk.offsetHeight + 16 : BAR + 24;
-    return { h: y0 + Math.ceil(L.length / cols) * (chk + gap) + FOOT + 8, k,
-             at: cards.map(c => { const n = L.indexOf(c); return n < 0 ? { x: TW / 2, y: pileY(), r: 0 } : { x: x0 + (n % cols) * (cwk + gap), y: y0 + chk / 2 + Math.floor(n / cols) * (chk + gap), r: 0 }; }) };
+    const y0 = BAR + 24;
+    return { h: y0 + Math.ceil(cards.length / cols) * (chk + gap) + FOOT + 8, k,
+             at: cards.map((c, n) => ({ x: x0 + (n % cols) * (cwk + gap), y: y0 + chk / 2 + Math.floor(n / cols) * (chk + gap), r: 0 })) };
   };
   // 무대의 책상은 화면 한 장이라 길어질 수 없다(모바일 세로 구도도 한 장). 정렬 격자가 넘치면 카드를 그만큼 줄여 한 장 안에 담는다
   const DESK = () => Math.round(innerHeight);
   let K = 1;
   const sortedGrid = () => {
     if (!STAGE) return gridSpots();
-    // 모바일 세로 구도: 명함이 책상 아래 오른쪽을 차지하므로 격자는 명함 위에서 끝나게 한다(줄어들면 3열이 된다)
-    const sp = MOB() && window.Hero && Hero.desk && Hero.desk.spot, lim = sp ? Math.min(DESK(), sp.z - cw * 0.8 - 12 + FOOT + 8) : DESK();
+    const lim = DESK();
     let g = gridSpots(1); for (let k = 0.98; g.h > lim && k > 0.4; k -= 0.02) g = gridSpots(k);
     g.h = DESK(); return g;
   };
 
-  // 흩은 상태도 화면보다 위아래로 넉넉하게(화면의 1.3배·모바일 1.7배, 정렬 격자보다 길지는 않게). 정렬과 높이 차이가 덜 나게 한다
-  const scatterH = () => { table.style.height = ''; measure(); K = 1; setAway();
-    const h = STAGE ? DESK() : Math.round(Math.min(gridSpots().h, Math.max(TH, innerHeight * (mobile ? 1.7 : 1.3))));
+  const scatterH = () => { table.style.height = ''; measure(); K = 1;
+    const h = DESK();
     table.style.height = h + 'px'; TH = h; };
   // 처음엔 테이블 아래 가운데에 한 벌로 쌓여 있다가, 화면에 들어오면 흩은 자리로 던져진다
   scatterH();
-  // 한 벌이 놓이는 자리: 데스크톱은 책상 62% 높이. 모바일 세로 책상은 명함이 떨어지는 맨 위 화면 안이고, 책상을 다 내려간 뒤(p>1) 모을 때는 맨 아래 화면 가운데
-  const pileY = () => MOB() ? TH * 0.56 : TH * 0.62;
+  const pileY = () => TH * 0.62;
   const gatherY = pileY;
   order.slice().reverse().forEach((c, k) => { c.x = TW / 2 - k * 1.2; c.y = pileY() + k * 1.6; c.r = (k ? c.j1 * 3 : 0) * Math.PI / 180; });
   restack();
@@ -1326,8 +1220,6 @@ window.ticker = (() => {
   // 나눠 주기: 한 벌의 맨 위 카드부터 한 장씩 집어 테이블에 놓는다. 집은 카드는 그 순간 Back to top 올라오고,
   // 먼저 놓은 카드일수록 아래에 깔리는 자리(seq 앞쪽)를 받는다
   const dealFromTop = (spots, d0, step) => {
-    // 모바일 세로 책상은 자리가 카드에 묶여 있다(대표작은 가운데 자리): 쌓일 순서(zc)대로 집어 자기 자리로 던진다
-    if (MOB()) { spots.zc.forEach((c, k) => { c.home = null; const t = d0 + k * step; setTimeout(() => raise(c), t); tossTo(c, spots[c.i], t); }); return; }
     order.slice().reverse().forEach((c, k) => {
       c.home = null; const t = d0 + k * step;
       setTimeout(() => raise(c), t); tossTo(c, spots.seq[k], t);
@@ -1403,7 +1295,7 @@ window.ticker = (() => {
     seed++;
     const perm = cards.map((c, i) => [rnd(i, 9), c]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
     order = perm; restack();
-    const cx = TW / 2, cy = MOB() ? Math.max(BAR + ch, Math.min(TH - ch, Stage.camera.Tz || TH / 2)) : BAR + (TH - BAR) * 0.48;   // 모바일은 지금 보고 있는 화면 가운데에서 섞는다
+    const cx = TW / 2, cy = BAR + (TH - BAR) * 0.48;
     flipAllBtn.setAttribute('aria-pressed', 'false'); label(flipAllBtn, 'Show details');
     perm.forEach((c, k) => { setFlip(c, false); c.toss = 0; c.home = { x: cx - (N - 1 - k) * 1.2, y: cy + (N - 1 - k) * 1.6, r: (rnd(k, 4) - 0.5) * 0.08 }; });
     setTimeout(() => {
@@ -1433,34 +1325,18 @@ window.ticker = (() => {
     ev.preventDefault(); ev.stopPropagation(); ui.click();
   }, true);
   cards.forEach(c => {
-    // 모바일 세로 책상의 손가락: 누르면 카드가 손가락 쪽으로 들려 커진다. 그 뒤
-    //  · 처음 8px을 세로로 밀면 책상 스크롤(무대가 이미 받고 있다): 카드를 내려놓는다
-    //  · 옆으로 밀거나 0.2초 버티면 카드를 집는다(무대 입력 멈춤). 집은 뒤에는 어느 쪽으로든 끌고, 놓으면 던져진다
-    //  · 움직이지 않고 0.6초 누르고 있으면 뒤집힌다. 짧게 눌렀다 떼면 그 자리에 내려놓는다
-    const grab = () => { if (!drag || drag.c !== c || !drag.pending) return; drag.pending = false; if (!Stage.held(stageHold)) stageHold = Stage.hold('card'); };
-    const dropPending = () => { clearTimeout(drag.gt); clearTimeout(drag.ft); try { c.el.releasePointerCapture(drag.id); } catch (_) {} drag = null; c.el.classList.remove('held'); wake(); };
     c.el.addEventListener('pointerdown', ev => {
       if (ev.button > 0 || ev.target.closest('a') || uiAt(ev.clientX, ev.clientY)) return;
       ev.preventDefault(); if (tips) tips.touched(c);
-      const touchDesk = MOB() && ev.pointerType !== 'mouse';
-      if (!touchDesk && window.Stage && Stage.enabled && !Stage.held(stageHold)) stageHold = Stage.hold('card');   // 잡은 동안 무대 입력 멈춤
+      if (window.Stage && Stage.enabled && !Stage.held(stageHold)) stageHold = Stage.hold('card');   // 잡은 동안 무대 입력 멈춤
       const [px, py] = local(ev), dx = px - c.x, dy = py - c.y, co = Math.cos(-c.r), si = Math.sin(-c.r);
-      drag = { c, id: ev.pointerId, lx: dx * co - dy * si, ly: dx * si + dy * co, px, py, x0: px, y0: py, vx: 0, vy: 0, vr: 0, t: performance.now(), moved: false, pending: touchDesk };
-      if (touchDesk) {
-        drag.gt = setTimeout(grab, 200);
-        drag.ft = setTimeout(() => { if (drag && drag.c === c && !drag.moved) { grab(); setFlip(c, !c.flT); } }, 600);
-      }
+      drag = { c, id: ev.pointerId, lx: dx * co - dy * si, ly: dx * si + dy * co, px, py, x0: px, y0: py, vx: 0, vy: 0, vr: 0, t: performance.now(), moved: false };
       c.vx = c.vy = c.vr = 0; c.toss = 0; c.home = null; c.el.classList.add('held'); touched = true;
       c.el.setPointerCapture(ev.pointerId); raise(c); wake();
     });
     c.el.addEventListener('pointermove', ev => {
       if (!drag || drag.c !== c || ev.pointerId !== drag.id) return;
       const [px, py] = local(ev), now = performance.now(), dt = Math.max(4, now - drag.t) / 16.67;
-      if (drag.pending) {
-        const mx = px - drag.x0, my = py - drag.y0; if (Math.hypot(mx, my) < 8) return;
-        if (Math.abs(my) > Math.abs(mx)) { dropPending(); return; }   // 세로: 책상 스크롤
-        grab();                                                         // 옆: 집기
-      }
       if (!drag.moved && Math.hypot(px - drag.x0, py - drag.y0) < 6) return;
       drag.moved = true;
       // 큰 이동은 잘게 나눠 계산해 튀지 않게 하고, 한 번에 도는 각도에 상한을 둔다
@@ -1479,10 +1355,9 @@ window.ticker = (() => {
     });
     const end = ev => {
       if (!drag || drag.c !== c || ev.pointerId !== drag.id) return;
-      const d0 = drag; drag = null; c.el.classList.remove('held'); clearTimeout(d0.gt); clearTimeout(d0.ft);
+      const d0 = drag; drag = null; c.el.classList.remove('held');
       if (stageHold) { Stage.release(stageHold); stageHold = 0; }
-      if (d0.pending !== undefined && MOB() && ev.pointerType !== 'mouse') { if (!d0.moved) { wake(); return; } }   // 모바일: 짧게 누르면 내려놓기, 길게 누르면 이미 뒤집혔다
-      else if (!d0.moved) { setFlip(c, !c.flT); return; }   // 누름: 뒤집기
+      if (!d0.moved) { setFlip(c, !c.flT); return; }   // 누름: 뒤집기
       if (performance.now() - d0.t > 90) { d0.vx *= 0.3; d0.vy *= 0.3; d0.vr *= 0.3; }   // 멈췄다 놓으면 그 자리에
       const sp = Math.hypot(d0.vx, d0.vy), cap = sp > 55 ? 55 / sp : 1;          // 아무리 세게 던져도 화면을 몇 번씩 가로지르지 않게
       c.vx = d0.vx * cap; c.vy = d0.vy * cap; c.vr = Math.max(-0.12, Math.min(0.12, d0.vr));
@@ -1534,8 +1409,8 @@ window.ticker = (() => {
       // 움직이는 속도만큼 유리판이 기울고, 손에 든 카드는 들려 그림자가 커진다
       const vx = held ? drag.vx : c.vx, vy = held ? drag.vy : c.vy;
       const txT = Math.max(-16, Math.min(16, vx * 0.9)), tyT = Math.max(-16, Math.min(16, -vy * 0.9));
-      const pressed = drag && drag.c === c;                // 모바일: 누르는 순간부터 들린다
-      const liftT = held || (pressed && MOB()) ? 1 : Math.max(flipLift * 0.8, c.hov * 0.35, Math.min(1, Math.hypot(c.vx, c.vy) / 30));
+      const pressed = drag && drag.c === c;
+      const liftT = held ? 1 : Math.max(flipLift * 0.8, c.hov * 0.35, Math.min(1, Math.hypot(c.vx, c.vy) / 30));
       c.tx += (txT - c.tx) * 0.2;
       c.ty += (tyT - c.ty) * 0.2;
       c.lift += (liftT - c.lift) * 0.15;
@@ -1550,10 +1425,7 @@ window.ticker = (() => {
       // 터치 기기: 움직이거나 뒤집힌(뒤집히는) 카드만 3D 층(앞뒤 면·preserve-3d)을 가진다. 멈춘 앞면 카드는 평면 한 장으로 합성해 층 수를 줄인다(4-cards.css .live)
       put(c, '_live', moving || c.flT !== 0 || Math.abs(c.fl) > 0.5, v => c.el.classList.toggle('live', v));
       const st = c.el.style;
-      // 모바일은 들릴 때 더 커지고(14%), 누른 손가락 쪽으로 조금 다가온다
-      const mob = MOB(), grow = mob ? 0.14 : 0.05, toward = pressed && !held && mob ? 0.18 * c.lift : 0;
-      const ox = toward ? (drag.px - c.x) * toward : 0, oy = toward ? (drag.py - c.y) * toward : 0;
-      put(c, '_tf', `translate3d(${(c.x + ox - cw / 2).toFixed(1)}px,${(c.y + oy - ch / 2).toFixed(1)}px,${(c.lift * 50).toFixed(1)}px) rotate(${c.r.toFixed(4)}rad) rotateY(${c.tx.toFixed(2)}deg) rotateX(${c.ty.toFixed(2)}deg) scale(${((1 + c.lift * grow) * c.ks * c.sz).toFixed(4)})`, v => { st.transform = v; });
+      put(c, '_tf', `translate3d(${(c.x - cw / 2).toFixed(1)}px,${(c.y - ch / 2).toFixed(1)}px,${(c.lift * 50).toFixed(1)}px) rotate(${c.r.toFixed(4)}rad) rotateY(${c.tx.toFixed(2)}deg) rotateX(${c.ty.toFixed(2)}deg) scale(${((1 + c.lift * 0.05) * c.ks).toFixed(4)})`, v => { st.transform = v; });
       put(c, '_ff', `rotateY(${c.fl.toFixed(2)}deg)`, v => { c.flipEl.style.transform = v; });
       put(c, '_so', (k === top ? 0 : Math.min(0.1, (top - k) * 0.01)).toFixed(3), v => st.setProperty('--so', v));
       // 책상 조명(world.js lamp): 빛웅덩이 밖으로 갈수록 카드 면이 어두워지고(--li, 세기는 table 층의 --amb), 마우스 기기에서는 그림자가 빛 가운데에서 바깥쪽으로 진다
@@ -1595,8 +1467,8 @@ window.ticker = (() => {
     const paths = svg.querySelectorAll('path');
     let step = 1, target = null, linkCard = null, k1 = '', k2 = '', viaAll = false, held1 = false;   // held1: 1단계 중에 카드를 잡았다(1단계 표시만 끝, 첫 뒤집기는 여전히 2단계로)
     // 카드 안 한 점(카드 가운데 기준 lx, ly)의 테이블 좌표: 카드 회전·크기를 따른다
-    const at = (c, lx, ly) => { const s = (c.ks || 1) * (c.sz || 1), co = Math.cos(c.r), si = Math.sin(c.r); return { x: c.x + (lx * co - ly * si) * s, y: c.y + (lx * si + ly * co) * s }; };
-    const inside = (c, p) => { const s = (c.ks || 1) * (c.sz || 1), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(-c.r), si = Math.sin(-c.r);
+    const at = (c, lx, ly) => { const s = (c.ks || 1), co = Math.cos(c.r), si = Math.sin(c.r); return { x: c.x + (lx * co - ly * si) * s, y: c.y + (lx * si + ly * co) * s }; };
+    const inside = (c, p) => { const s = (c.ks || 1), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(-c.r), si = Math.sin(-c.r);
       return Math.abs(dx * co - dy * si) < cw * s / 2 + 8 && Math.abs(dx * si + dy * co) < ch * s / 2 + 8; };
     const ANCHOR = () => ch * 0.36;                      // 점: 카드 아래쪽(가운데에서 높이의 36% 아래)
     const pick = () => {
@@ -1609,7 +1481,7 @@ window.ticker = (() => {
     };
     const show = (el, on) => el.classList.toggle('on', on);
     const place1 = () => {
-      const p = at(target, 0, ANCHOR()), s = (target.ks || 1) * (target.sz || 1);
+      const p = at(target, 0, ANCHOR()), s = (target.ks || 1);
       const key = [p.x, p.y].map(v => v.toFixed(1)).join(); if (key === k1) return; k1 = key;
       dot.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
       // 꼬리표: 카드 가로 가운데, 아래끝이 점보다 24 위. 테이블 밖으로 나가지 않게 가둔다
@@ -1621,12 +1493,12 @@ window.ticker = (() => {
       paths.forEach(q => q.setAttribute('d', d));
     };
     const place2 = () => {
-      const c = linkCard, s = (c.ks || 1) * (c.sz || 1), p = at(c, cw / 2 - 29, ch / 2 - 25);   // ↗ 단추 가운데(뒷면 오른쪽 아래, 26px 원)
+      const c = linkCard, s = (c.ks || 1), p = at(c, cw / 2 - 29, ch / 2 - 25);   // ↗ 단추 가운데(뒷면 오른쪽 아래, 26px 원)
       const key = [p.x, p.y].map(v => v.toFixed(1)).join(); if (key === k2) return; k2 = key;
       const w = t2.offsetWidth, h = t2.offsetHeight, x = Math.min(TW - w - 8, p.x + 13 * s + 24), y = p.y - h / 2;
       t2.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     };
-    const off = () => MOB() || !dealt;
+    const off = () => !dealt;
     tips = {
       // 프레임마다(카드가 움직이는 동안) 고른 카드를 따라가고, 모두 멈추면 1단계 카드를 다시 고른다(섞기·끌기 뒤 덮였을 수 있다)
       follow(settled){
@@ -1656,12 +1528,6 @@ window.ticker = (() => {
     if (STAGE) { const W0 = Stage.config.stations.findIndex(x => x.name === 'work'); let aw = null;
       Stage.ticker.add(() => { const a = Math.abs(Stage.state.p - W0) > 0.3; if (a !== aw) { aw = a; layer.classList.toggle('away', a); } }); }
   }
-  // 모바일 세로 책상: 화면 밖(카메라가 보는 책상 범위 위아래로 카드 한 장 이상 떨어진) 카드는 감춘다. 책상을 내려가는 동안만(p 0.9~1.22) 따지고, 그 밖에서는 모두 보인다
-  if (STAGE) { let offKey = ''; Stage.ticker.add(() => {
-    const p = Stage.state.p, on = MOB() && p > 0.9 && p < 1.22, tz = Stage.camera.Tz || 0, half = innerHeight / 2 + ch * 1.1;
-    const key = on ? Math.round(tz / 40) + '' : '-'; if (key === offKey) return; offKey = key;
-    cards.forEach(c => { const off = on && !(drag && drag.c === c) && Math.abs(c.y - tz) > half; if (c._off !== off) { c._off = off; c.el.classList.toggle('off', off); } });
-  }); }
   checkDeal();
   // 장면(scene-hero·scene-table)이 부르는 손잡이. 모으기는 정렬도 풀고 모두 앞면으로 돌린다
   const unsort = () => { if (sorted) { sorted = false; sortBtn.ariaLabel = 'Sort'; label(sortBtn, 'Sort'); sortBtn.setAttribute('aria-pressed', 'false'); scatterH(); }
@@ -1676,7 +1542,7 @@ window.ticker = (() => {
       if (u <= 0 || u >= 1) return;
       const to = pileSpots(), from = new Map();
       if (dealt) { unsort(); cards.forEach(c => { setFlip(c, false); from.set(c, { x: c.x, y: c.y, r: c.r }); }); }
-      else { const sp = scatterSpots(); order.slice().reverse().forEach((c, k) => from.set(c, MOB() ? sp[c.i] : sp.seq[k])); }
+      else { const sp = scatterSpots(); order.slice().reverse().forEach((c, k) => from.set(c, sp.seq[k])); }
       fold = { from, to }; dealt = true;
     }
     const e = u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
@@ -1710,7 +1576,7 @@ window.ticker = (() => {
   const N = 40, G = 0.55, GC = 1.1, STRAP_W0 = 44, STEP = 1000 / 120;   // 120Hz 고정 계산 + 화면 보간
   const GV = { x: 0, y: 1 }, shake = { x: 0, y: 0 };   // 중력 방향(기본 아래), 흔들기 충격(휴대폰 센서)
   const CY = 286, ICM = 22900;            // 카드 무게중심(고리 기준 아래로 px)과 관성
-  let W = 0, H = 0, dpr = 1, seg0 = 18, seg = 18, pts = [], KS = 1, STRAP_W = STRAP_W0, CT = 70.8;   // KS: 명함 축소율(모바일 .68)
+  let W = 0, H = 0, dpr = 1, seg0 = 18, seg = 18, pts = [], KS = 1, STRAP_W = STRAP_W0, CT = 70.8;
   // 끈은 화면 위 끝 너머(목)에서 내려온다: 고정점을 화면 위로 UP만큼 올리고 그만큼 끈을 늘린다. 화면에 보이는 쉬는 자세(LV)는 그대로다.
   // 고정점이 화면 위 끝에 붙어 있으면 명함을 위로 끌 때 팽팽한 끈이 위 끝을 따라 수평으로 누웠다(10-21 대표님 판정)
   let LV = 247, UP = 0;
@@ -1755,47 +1621,18 @@ window.ticker = (() => {
 
   // 첫 화면 좌표의 자리(카메라가 기울어 있어도 맞도록 화면 사각형 대신 배치 값으로 잰다)
   const offs = (el, root) => { let x = 0, y = 0; for (let n = el; n && n !== root; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y }; };
-  // 세로 화면(10-21 23시, 19_모바일_세로구도): 사원증을 화면 폭의 약 70%로 키우되, 윗끝은 제목 아래·아래끝은 이름 첫 줄 중간에 들도록 줄인다(짧은 화면).
-  // 목줄 고정점은 제목 오른쪽 끝을 비켜 지나게 오른쪽으로, 명함 오른쪽 끝이 화면 안에 남는 데까지. 축소율은 CSS 변수 --ks로 명함·고리에 건다
-  let mob = null;
-  function mobileFit(so, sr){
-    hero.style.removeProperty('--ks'); mob = null;
-    if (hero.offsetWidth > 820) return;
-    const h1 = hero.querySelector('.copy h1'), mk = hero.querySelector('.copy .mark');
-    if (!h1 || !mk) return;
-    const rg = document.createRange(); rg.selectNodeContents(h1);
-    const sc = hero.offsetWidth / (hero.getBoundingClientRect().width || hero.offsetWidth);   // 화면 사각형 → 배치 좌표(카메라 배율)
-    const h1o = offs(h1, hero), h1Bot = h1o.y + h1.offsetHeight, titleR = h1o.x + rg.getBoundingClientRect().width * sc;
-    const nameTop = offs(mk, hero).y, ov = mk.offsetHeight / 2 * 0.6;   // 명함 아래끝이 이름 첫 줄 60%까지 내려와 걸친다(이름이 명함 뒤에 깔린 깊이)
-    const ks = Math.max(document.documentElement.classList.contains('gate') && sr.height >= 700 ? 0.7 : 0.6, Math.min(   // 휴대폰 안내 화면(gate)은 사원증 하나가 주인공이라 더 크게(10-22 대표님). 짧은 화면(SE)은 이름을 너무 가려 그대로
-0.7 * sr.width / 300, (nameTop + ov - h1Bot - 12 - 22) / 430));   // 22: 제목 아래 보이는 목줄 최소
-    hero.style.setProperty('--ks', ks.toFixed(4));
-    const half = 150 * ks;
-    const ax = Math.max(so.x + sr.width * 0.5, Math.min(titleR + 22 + STRAP_W0 * ks / 2, so.x + sr.width - 12 - half));
-    mob = { ax, h1Bot, cardBot: nameTop + ov };
-  }
   function resize(){
     const so = offs(stage, hero), r = { width: hero.offsetWidth, height: hero.offsetHeight }, sr = { width: stage.offsetWidth, height: stage.offsetHeight };
-    mobileFit(so, sr);
-    const nUP = Math.round(sr.height * 0.5), nAX = mob ? mob.ax : so.x + sr.width * 0.5, nAY = so.y - 14 - nUP;
+    const nUP = Math.round(sr.height * 0.5), nAX = so.x + sr.width * 0.5, nAY = so.y - 14 - nUP;
     if (pts.length) pts.forEach(p => { p.x += nAX - AX; p.px += nAX - AX; p.y += nAY - AY; p.py += nAY - AY; });
     KS = parseFloat(getComputedStyle(card.parentElement).scale) || 1; STRAP_W = STRAP_W0 * KS;
     CT = parseFloat(getComputedStyle(card.parentElement).top) || 70.8;
     W = r.width; H = r.height; AX = nAX; AY = nAY; UP = nUP; SH = sr.height; dpr = Math.min(1.5, devicePixelRatio || 1, Math.sqrt(2000000 / (W * H)));
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // 보이는 길이(옛 16마디 식 그대로). 세로 화면(820 이하, 10-21 대표님 실기기 판정): 명함 아래끝이 소개 글 28px 위에 오도록 가장 길게,
-    // 단 명함 윗끝은 제목 아래 16px보다 내려간다(명함이 제목 오른쪽 끝과 가로로 겹치므로). 이름 크기는 core.js가 화면 폭에 맞춘다
     LV = 15 * Math.max(10, Math.min(16.5, (SH * 0.36 - 49) / 15)) * Math.max(1, KS);   // 넓은 화면(1921 이상, 5-hero-layout.css --hs)은 사원증과 같은 배율로 길어진다. 세로 화면(KS<1)은 아래 mob 식이 정한다
-    if (mob) {
-      // 명함 윗끝(top0 + LV)은 제목 아래 12px보다 아래, 아래끝은 이름 첫 줄에 걸치는 자리(mob.cardBot)
-      const top0 = so.y - 14 + CT, lo = mob.h1Bot + 12 - top0, hi = mob.cardBot - 430 * KS - top0;
-      LV = Math.round(Math.max(22, lo, hi));
-    }
     seg0 = (LV + UP) / (N - 1); if (!drag) seg = seg0;
     const a = anchor();
     if (!pts.length) {
-      // 세로 화면(10-21): 고정점이 오른쪽(64%)이고 줄이 길어, 들었다 놓는 첫 자세는 오른쪽이면 명함이 화면 밖으로, 왼쪽이면 줄이 제목을 가로지른다. 곧게 걸린 채 작게 흔들며 시작한다
-      if (intro && W <= 820) intro = false;
       if (intro) {   // 줄을 오른쪽 위로 기울여 든 자세. 카드는 손에 들린 채 수직이라, 놓으면 줄보다 늦게 따라 돈다
         const th = W < 700 ? 0.5 : 0.66;
         for (let i = 0; i < N; i++) { const s = seg * i, u = Math.max(0, s - UP), x = a.x + Math.sin(th) * u, y = a.y + Math.min(s, UP) + Math.cos(th) * u; pts.push({ x, y, px: x, py: y }); }
@@ -1914,19 +1751,11 @@ window.ticker = (() => {
   addEventListener('resize', PortfolioLayout.schedule(deskRefit)); addEventListener('load', deskRefit);
   // 더미를 치는 자리(08 1절: 더미 자리에서 살짝 오른쪽). 명함은 여기 떨어진 뒤 흩어지는 카드와 함께 밀려난다
   const pileSpot = g => ({ x: g.tl + g.pa.x + 0.02 * innerWidth, z: Math.min(g.zMax, g.pa.y - 0.03 * g.Dt) });
-  // 밀려나 멈추는 책상 앞 오른쪽 귀퉁이(10-21 대표님 결정: 작업 카드 밖, 화면 오른쪽 끝에 반쯤 걸쳐 작업보다 먼저 눈에 들지 않게.
-  // 왼쪽은 세로 「Selected Work」 인쇄를 덮어 조율 결정으로 옮김). 깊이는 「in/karukapur」 줄 위
-  // 세로 화면(820 이하)은 책상이 화면보다 길고, 맨 아래 「in/karukapur」 줄 위에 명함 자리가 비어 있다(table.js). 데스크톱과 같이 그 줄 바로 위에 멈춘다.
-  // 더미(맨 위 화면 안)를 친 뒤 책상을 따라 길게 미끄러져 내려가고, 카메라가 책상을 내려가면(p 1~1.18) 그 자리에서 다시 만난다
-  // 세로 화면(10-21 조율, 19 세로 구도): 책상이 화면 폭과 같아 오른쪽 끝에 걸치면 반 넘게 잘린다. 기울어진 명함의 가로 반폭만큼 들여 오른쪽 끝이 화면 안 16px에 들게
-  // 데스크톱(10-30 대표님 「오른쪽으로 보내는 걸 그대로 반대로」): 오른쪽 귀퉁이는 정거장 점(오른쪽 10px + 28px)과 겹쳐 누르기 어려웠다.
-  // 좌우를 뒤집어 왼쪽 귀퉁이로 보내되, 세운 「Selected Work」 인쇄(.tmark, 세운 글이라 offsetHeight가 화면 폭) 오른쪽 24px 밖에 기울어진 반폭만큼 들여 둔다. 깊이는 그대로
-  const SPIN = () => innerWidth > 820 ? -0.14 - 2 * (186 * Math.PI / 180 - Math.PI) : 0.14;   // 귀퉁이로 밀리며 도는 각도. 데스크톱은 오른쪽(186° + 0.14)의 거울각(180° 기준)에 닿게 반대로 돈다
+  const SPIN = () => -0.14 - 2 * (186 * Math.PI / 180 - Math.PI);
   const END_TILT = Math.PI - .18;
   const sideCorner = g => {
     const a = desk.b + SPIN(), bh = g.hw * Math.abs(Math.cos(a)) + g.hh * Math.abs(Math.sin(a));
-    if (innerWidth > 820) { const mk = document.querySelector('#work .tmark'), r = mk ? mk.offsetLeft + mk.offsetHeight : 0; return { x: g.tl + r + 24 + bh, z: g.zMeta }; }
-    return { x: g.tl + g.TW - 16 - bh, z: g.zMeta };
+    const mk = document.querySelector('#work .tmark'), r = mk ? mk.offsetLeft + mk.offsetHeight : 0; return { x: g.tl + r + 24 + bh, z: g.zMeta };
   };
   const target = g => {
     if (!desk.moved) { const c = sideCorner(g); desk.x = c.x; desk.z = c.z; }
@@ -1938,14 +1767,12 @@ window.ticker = (() => {
     return { x: desk.x + (cx - desk.x) * k, z: desk.z + (cz - desk.z) * k, b: desk.b + SPIN() * k };
   };
   // 데스크톱: 맥북 왼쪽 옆(몸체 왼쪽 끝에서 덮개 폭의 0.16만큼, 10-21 끝 화면에서 둘을 한 덩어리로 모으며 0.3에서 좁힘 떨어지고, 깊이는 키보드면 가운데 줄).
-  // 세로 화면(820 이하): 옆에 두면 맥북이 잘리므로 맥북 앞 책상(몸체 앞 끝에서 덮개 폭의 0.18 앞, 가운데에서 살짝 왼쪽)
   // 끝 화면(10-21 조율: 명함이 화면 높이 1/12로 작아 맥북과 한 묶음으로 읽히지 않음): 데스크톱은 맺음 자리에서 명함을 1.6배로 키워 둔다.
   // 어둠에 잠긴 동안 자리를 옮길 때 같이 바뀌어 움직임은 보이지 않는다. 세로 화면(10-21 23시 세로 구도)은 맥북 아래 한 줄로 쌓는 구도라 1.3배, 가운데 가까이
-  const endScale = () => innerWidth <= 820 ? (innerHeight < 760 ? 1 : 1.3) : 1.6;   // 짧은 세로 화면(667)은 1.3배면 「Say hello.」에 5px까지 붙었다
+  const endScale = () => 1.6;
   function endSpot(g){
     const wg = Stage.webGeo; if (!wg || !wg.G.lidW) return null;
     const G = wg.G; g = Object.assign({}, g, { hw: g.hw * endScale(), hh: g.hh * endScale() });
-    if (innerWidth <= 820) return { x: G.cx - 0.05 * G.lidW, z: G.zh + G.baseD + 0.16 * G.lidW + g.hh };
     return { x: G.cx - G.lidW / 2 - 0.16 * G.lidW - g.hw, z: G.zh + 0.42 * G.baseD };
   }
   // ct에 대한 순수 함수: 고리에서 빠짐(0.15~0.20) → 자유 낙하(0.20~0.30) → 아래 모서리를 축으로 앞으로 엎어짐(0.30~0.46)
@@ -2577,7 +2404,6 @@ window.ticker = (() => {
       if (document.readyState === 'complete') first(); else addEventListener('load', first, { once: true });
     }
   }
-  { const hm = document.querySelector('.copy .mark'); if (hm) hm.addEventListener('mk-fit', () => { if (innerWidth <= 820) resize(); }); }   // 세로 화면 이름 크기·목줄 길이는 이름 폭에 달려 있다
   // 무대에서 벽을 넘어가면(ct 1) hero 층이 아직 화면에 걸려 있어도 이름은 끈다: 맥북 WebGL과 함께 돌지 않게 이름 WebGL을 바로 재운다
   weightText(document.querySelector('.copy .mark'), () => heroIn && !(STG && ct >= 1), () => (drag || press) && ct === 0, true);
   if (window.Hero) Hero.weightText = (el, isOn) => weightText(el, isOn, () => false);
@@ -2676,7 +2502,7 @@ window.ticker = (() => {
   // 책상 가운데에 위에서 떨어지는 갓 조명 빛이 생긴다. 밝기 흐름은 hero(가장 밝음) → work(빛웅덩이) → web(어둠 속 화면 빛)
   const lampEl = document.createElement('div'); lampEl.className = 'lamp'; lampEl.setAttribute('aria-hidden', 'true'); desk.prepend(lampEl);
   [hero, table].forEach(l => { l.style.transform = ''; });
-  const W = { H: 0, Wd: 0, Dt: 0, zP: 0, mobile: false };
+  const W = { H: 0, Wd: 0, Dt: 0, zP: 0 };
   // cubic-bezier(.55,0,.2,1): 느리게 시작해 감속하며 내려앉는다(08 2절). 장면 파일도 Stage.world.ease를 쓴다
   const bez = (x1, y1, x2, y2) => u => {
     u = Math.max(0, Math.min(1, u)); let t = u;
@@ -2689,11 +2515,6 @@ window.ticker = (() => {
   // 사인형(최고 약 1.6배)으로 고르게 흐르게 한다. 글·조명 같은 나머지 전환은 ease 그대로
   const easeCam = bez(0.37, 0, 0.63, 1);
   const LAST = () => Stage.config.stations.length - 1;
-  // 모바일 세로 책상(10-21 대표님 선택, 16_모바일_연출 3항): 책상이 화면보다 길고, p 1~1+PAN 동안 카메라가 책상을 따라 내려간다(손가락 1:1).
-  // 모으기·버튼 걷기·맥북으로 고개 들기는 그 뒤로 밀린다. 데스크톱은 PAN 0이라 그대로다
-  const PANP = 0.18;
-  const pan = () => (W.mobile && W.Dt > W.H + 4 ? PANP : 0);
-  const panU = p => { const a = pan(); return a ? Math.max(0, Math.min(1, (p - 1) / a)) : 0; };
   const WEB = () => Stage.config.stations.findIndex(x => x.name === 'web');
   // 갓 조명의 밝기 감쇠: 높이 h에 매단 점광원의 조도 (1 + r²/h²)^-2 에, 갓 테두리에서 부드럽게 끊기는 가장자리를 곱한다(r은 타원 반지름으로 나눈 거리)
   const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -2707,18 +2528,17 @@ window.ticker = (() => {
   const lamp = { at: (x, z) => lampI(Math.hypot((x - LP.cx) / LP.rx, (z - LP.cz) / LP.rz)), on: lampOn, c: LP, T1 };
 
   function measure(){
-    W.H = innerHeight; W.Wd = innerWidth; W.mobile = innerWidth <= 820;
-    W.Dt = table.offsetHeight;                       // 카드 구역 깊이(table.js가 데스크톱은 화면 한 장, 모바일은 카드가 다 놓이는 세로 길이로 둔다)
+    W.H = innerHeight; W.Wd = innerWidth;
+    W.Dt = table.offsetHeight;
     W.zP = Math.round(W.Dt + 0.15 * W.H);            // 「Selected Work」 너머: 맥북 자리의 기준 깊이(scene-web)
     desk.style.height = Math.round(W.zP + 0.12 * W.H + 0.75 * W.Wd + 0.6 * W.H) + 'px';
     lastP = NaN; lastPlace = '';
     // 책상을 따라 내려가는 구간의 스크롤 거리 = 책상에서 화면 밖에 있는 길이(손가락과 1:1).
     // 모으기와 숨(맥북으로 고개를 들기 전, scene-web t 0.25까지)은 스크롤 화면 0.3장으로 줄인다: 흰 책상에 더미만 남은 화면이 오래 머물렀다(10-21 점검)
-    // 조명 자리: 카드 구역 가운데. 데스크톱은 화면 한 장 크기 책상이라 가로로 넓은 타원, 모바일 세로 책상은 책상 길이를 따라 긴 타원
-    LP.cx = W.Wd / 2; LP.cz = W.Dt / 2; LP.rx = W.Wd * (W.mobile ? 0.95 : 0.74); LP.rz = W.mobile ? Math.max(W.H * 0.8, W.Dt * 0.62) : W.Dt * 0.82;
+    LP.cx = W.Wd / 2; LP.cz = W.Dt / 2; LP.rx = W.Wd * 0.74; LP.rz = W.Dt * 0.82;
     lampEl.style.transform = `translate3d(${(LP.cx - LP.rx).toFixed(1)}px,${(LP.cz - LP.rz).toFixed(1)}px,-1px) scale(${(2 * LP.rx / 256).toFixed(4)},${(2 * LP.rz / 256).toFixed(4)})`;
     poolS = ` scale(${(1.5 * W.Wd / 256).toFixed(4)},${(1.4 * W.H / 256).toFixed(4)})`;   // 밤 빛웅덩이: 책상 폭 150% × 화면 높이 140%
-    const a = pan(), BR = 1.25;
+    const BR = 1.25;
     // 맺음 앞 꼬리(카메라가 맺음 자리에 닿은 e-0.65부터 끝까지)는 화면이 멈춘 채 맥북이 잠들고 글만 떠오른다. 2.5장 빠르기로는 휠 1.6장이 거의 정지 화면이라
     // 끝에서 올려도 안 움직이는 것처럼 보였다(10-21 대표님: 끝 화면에서 스크롤 업이 안 된다). 0.5장으로 줄인다
     const E = Stage.config.stations.length - 1;
@@ -2726,18 +2546,13 @@ window.ticker = (() => {
     // 맥북에서 물러나는 앞쪽(web~web+0.35, 카메라가 맺음 자리로 가고 패널이 사라진다)은 데스크톱에서 화면 1.6장(원래 0.875장)으로 늘린다(10-30 대표님: 조금만 쓸어도 마무리로 넘어간다)
     // 카드가 접히는 1.04~1.15(scene-table)는 화면 0.6장으로 늘린다(10-30 대표님: 카드가 너무 확 접힌다). 앞뒤 조각은 원래 빠르기(0.25에 0.3장)
     const fold = [[1, 1.04, 0.048], [1.04, 1.15, 0.6], [1.15, BR, 0.12]];
-    Stage.config.split = (W.mobile ? [] : [[0, 0.18, 0.15]]).concat(a ? [[1, 1 + a, (W.Dt - W.H) / W.H], [1 + a, BR, 0.3]] : fold).concat(W.mobile ? [] : [[E - 1, E - 0.65, 1.6]]).concat([[E - 0.65, E, 0.5]]);
+    Stage.config.split = [[0, 0.18, 0.15], ...fold, [E - 1, E - 0.65, 1.6], [E - 0.65, E, 0.5]];
   }
   // 정거장별 카메라(08 2절 표). 장면 파일도 이 값을 경계에서 그대로 쓴다
   const P = () => Stage.camera.P();
   const st = {
     hero: () => ({ th: 0, Tx: 0, Ty: -W.H / 2, Tz: 0, d: P() }),
-    // 모바일 세로 책상은 배율 1(d = P)로 책상 맨 위에서 시작해 맨 아래까지 내려간다. 인자 u(0~1)를 주면 그 자리, 없으면 지금 p의 자리
-    work: u => {
-      if (!pan()) return { th: 90, Tx: 0, Ty: 0, Tz: W.Dt / 2, d: P() };   // 모바일 세로 구도도 책상 한 장을 배율 1로 내려다본다(10-21 19)
-      const k = u == null ? panU(Stage.state.p) : u;
-      return { th: 90, Tx: 0, Ty: 0, Tz: W.H / 2 + k * (W.Dt - W.H), d: P() };
-    },
+    work: () => ({ th: 90, Tx: 0, Ty: 0, Tz: W.Dt / 2, d: P() }),
     // 맺음: 카드 한 장 크기(S1과 같은 거리)로, 명함을 화면 (0.44W, 0.56H)에 둔다. 맥북 구간이 있으면 scene-web이 맺음 카메라를 정한다
     end: () => {
       const th = 88, d = st.work().d, k = d / P(), c = window.Hero && Hero.desk && Hero.desk.cornerAt;
@@ -2761,7 +2576,7 @@ window.ticker = (() => {
   const sinkOf = p => p <= 1 ? 1 : 1 - ease((p - 1.3) / 0.45);
   // 버튼 줄·작은 글 줄은 카메라가 움직이기 전(모으기·숨 1.02~1.17)에 걷는다. 카메라가 기우는 동안 남아 있으면 GPU에서 버튼이 화면 아래까지 긴 띠로 늘어져 그려졌다(10-21 대표님 제보)
   // 숙이기 시작할 때(p 0.2~0.5) 화면 아래 끝에 책상 버튼 줄이 먼저 비쳤다(10-21 점검): 명함이 더미를 친 뒤(0.55~0.7)에 나타난다
-  const uiOf = p => { const a = 1.02 + pan(), w = pan() ? 0.05 : 0.15; return p < 0.7 ? Math.max(0, Math.min(1, (p - 0.55) / 0.15)) : p <= a ? 1 : Math.max(0, 1 - (p - a) / w); };
+  const uiOf = p => { const a = 1.02, w = 0.15; return p < 0.7 ? Math.max(0, Math.min(1, (p - 0.55) / 0.15)) : p <= a ? 1 : Math.max(0, 1 - (p - a) / w); };
   let lastPlace = '';
   function place(p){
     const k = sinkOf(p).toFixed(3), ui = uiOf(p).toFixed(3), lo = lampOn(p).toFixed(3), key = k + '|' + ui + '|' + lo; if (key === lastPlace) return; lastPlace = key;
@@ -2792,8 +2607,8 @@ window.ticker = (() => {
   const DEAL = [0.5, 1.04];
   function cards(p){
     const T = window.Table; if (!T) return;
-    if (p > DEAL[1] + pan() && p < DEAL[1] + pan() + 0.11) return;   // 접히는 동안은 scene-table이 진행값으로 옮긴다
-    const want = p >= DEAL[0] && p <= DEAL[1] + pan();
+    if (p > DEAL[1] && p < DEAL[1] + 0.11) return;   // 접히는 동안은 scene-table이 진행값으로 옮긴다
+    const want = p >= DEAL[0] && p <= DEAL[1];
     if (want !== T.dealt) want ? T.deal() : T.gather();
   }
   let lastP = NaN;
@@ -2810,7 +2625,7 @@ window.ticker = (() => {
     }
     cam.setThisFrame = false; Stage.state._toneSet = false; Stage.state._poolSet = false;
   }
-  Stage.world = { dims: W, station: st, path, toneOf, nightOf, poolOp, sinkOf, measure, ease, easeCam, bez, last: LAST, pan, lamp };
+  Stage.world = { dims: W, station: st, path, toneOf, nightOf, poolOp, sinkOf, measure, ease, easeCam, bez, last: LAST, lamp };
   // 다시 잰 뒤에는 장면 progress를 먼저 다시 부른다. 그래야 장면이 쓴 카메라·조명(예: 맺음)을 기본 경로가 덮지 않는다
   const remeasure = () => { measure(); Stage.refresh(); frame(); };
   measure(); frame();
@@ -2966,7 +2781,8 @@ window.ticker = (() => {
     endInfo.style.setProperty('--vvh', Math.round(window.visualViewport ? visualViewport.height : innerHeight) + 'px');   // 휴대폰 Safari 아래 주소 막대를 뺀 보이는 높이
     const cs = getComputedStyle(endInfo), wAvail = endInfo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     eMark.style.fontSize = '100px'; const w100 = eMark.offsetWidth; if (!w100 || !wAvail) return;
-    eMark.style.fontSize = (wAvail / (w100 / 100)).toFixed(2) + 'px';
+    const fitWidth = (wAvail / (w100 / 100)).toFixed(2);
+    eMark.style.fontSize = `min(${fitWidth}px, var(--contact-mark-limit, ${fitWidth}px))`;
     if (Stage.webEnd) Stage.refresh();
     // 끝 화면에서는 떠 있는 Back to top 원을 숨기고 아래층 「Back to start ↑」가 맡는다(3-night.css html.end-on .totop)
   };
@@ -3001,7 +2817,6 @@ window.ticker = (() => {
   const strip = mb.querySelector('.mb-strip'), hit = mb.querySelector('.mb-hit'), bezel = mb.querySelector('.mb-face');
   const info = document.querySelector('.web-info');
   const ARTIFACT = document.documentElement.hasAttribute('data-artifact');
-  const narrow = () => innerWidth <= 820;
   // The lab and project cards share the portfolio's project IDs and content.
   const services = WORK_PROJECTS.map(p => ({ id: p.id, name: p.name, url: p.work?.previewUrl || p.liveUrl || `profile/project.html?id=${p.id}`, external: !!p.liveUrl }));
   const WORKS = Object.fromEntries(PORTFOLIO.projects.map(p => [p.id, p]));
@@ -3060,27 +2875,15 @@ window.ticker = (() => {
     sync();
   }
   // iframe: 고른 서비스(와 바꾸는 동안 앞 서비스)만 둔다
-  // 휴대폰(10-21 조율, 모바일 성능): iframe을 붙이는 일(문서 만들기·첫 탐색)을 스크롤 밖으로 뺀다.
-  //  · 맥북 정거장에서 무대가 완전히 멈춘 뒤에만 붙인다(붙이는 순간 메인 스레드가 0.3~0.5초 막힌다: 미끄러지는 끝자락이나 중간에 멈춘 틈에 붙이면 다음 손짓이 끊겼다). 그 전에는 꺼진 화면(검정)이 그대로 보인다
-  //  · 붙이기는 그 프레임에서 하지 않고 다음 틈(setTimeout)으로 미룬다
-  //  · 서비스를 바꾸는 동안 앞 서비스를 남기지 않고, 띠가 다 밀린 뒤 고른 것 하나만 붙인다(동시에 1개)
-  let mountT = 0;
   function sync(){
     const p = Stage.state.p, on = live(p);
     // 층 줄이기(10-21 조율 배정): 띠의 9칸 중 고른 칸(바꾸는 동안에는 앞 칸까지)만 그린다. 나머지 칸은 화면 밖이거나 검은 틈이라, 내려놓아도 모습이 같다(.mb-screen 바탕도 검정)
     panes.forEach((x, i) => { const v = i === sel || (!!anim && i === prev); if (x._v !== v) { x._v = v; x.pane.style.visibility = v ? '' : 'hidden'; } });
-    if (!narrow()) {
-      panes.forEach((x, i) => {
-        // Warm STTC after arriving at Work, then reuse it across project selections.
-        const warmSTTC = x.sv.id === 'sttc' && (x.frame || (!anim && Stage.state.settled && Math.abs(p - WEB) < 0.02));
-        if (on && (i === sel || (anim && i === prev) || warmSTTC)) mount(x); else unmount(x);
-      });
-      return;
-    }
-    const ready = on && !anim && Stage.state.settled && Math.abs(p - WEB) < 0.02;
-    panes.forEach((x, i) => { if (!(on && i === sel)) unmount(x); });
-    const x = panes[sel];
-    if (ready && !x.frame && !mountT) mountT = setTimeout(() => { mountT = 0; const p2 = Stage.state.p; if (live(p2) && !anim && panes[sel] === x && Stage.state.settled && Math.abs(p2 - WEB) < 0.02) mount(x); }, 60);
+    panes.forEach((x, i) => {
+      // Warm STTC after arriving at Work, then reuse it across project selections.
+      const warmSTTC = x.sv.id === 'sttc' && (x.frame || (!anim && Stage.state.settled && Math.abs(p - WEB) < 0.02));
+      if (on && (i === sel || (anim && i === prev) || warmSTTC)) mount(x); else unmount(x);
+    });
   }
   function update(p){
     if (anim) {
@@ -3107,7 +2910,13 @@ window.ticker = (() => {
     const w = WORKS[sv.id];
     if (!w || !info.querySelector('.wi-meta')) return;
     info.querySelector('.wi-name').textContent = sv.name;
-    ['role', 'timeline', 'type', 'scope'].forEach(k => { const d = info.querySelector(`[data-k="${k}"]`); if (!d) return; d.hidden = !w[k]; d.querySelector('dd').textContent = w[k] || ''; });
+    ['role', 'timeline', 'type', 'scope'].forEach(k => {
+      const d = info.querySelector(`[data-k="${k}"]`);
+      if (!d) return;
+      const value = isSustainability && k === 'timeline' ? '' : w[k];
+      d.hidden = !value;
+      d.querySelector('dd').textContent = value || '';
+    });
     info.querySelector('.wi-big').textContent = w.big;
     const a = info.querySelector('.wi-go'); a.href = new URL(w.sourceUrl || (isSustainability ? w.resources[0].url : sv.url), location.href).href;
     a.textContent = isSustainability ? w.organization : w.sourceUrl ? 'View on GitHub ↗' : sv.external ? 'Visit website ↗' : 'Read project ↗';
@@ -3151,32 +2960,6 @@ window.ticker = (() => {
     Object.assign(dim.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: k.toFixed(3), visibility: 'visible' });
   }
 
-  // 모바일 써 보기(10-21 대표님 「맥북 유지 + 써 보기 전체 화면」, 16 4항·17 4-나): 카메라는 그대로 두고 화면 사각형(.mb-screen)이 덮개 안에서 그대로 커져
-  // 휴대폰 전체 화면이 된다. 덮개 면은 카메라와 정면으로 마주 보므로(θ = 덮개 기울기) 덮개 좌표의 상자를 뷰포트 상자로 바로 옮길 수 있다(배율 s 하나).
-  // iframe은 부모를 옮기지 않고(옮기면 서비스가 처음부터 다시 뜬다) 논리 크기만 뷰포트 크기(배율 1 = 모바일 배치)로 바꾼다. 닫으면 같은 길로 돌아간다
-  const scr = mb.querySelector('.mb-screen'), close = document.createElement('button');
-  close.type = 'button'; close.className = 'web-close'; close.setAttribute('aria-label', 'Close project view');
-  close.innerHTML = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  document.body.append(close);
-  let fs = null;
-  function fsBegin(x){
-    const r = scr.getBoundingClientRect(), W0 = scr.offsetWidth, H0 = scr.offsetHeight, L0 = scr.offsetLeft, T0 = scr.offsetTop, s = r.width / W0, VW = innerWidth, VH = innerHeight;
-    fs = { x, L0, T0, W0, H0, s, VW, VH, L1: L0 - r.left / s, T1: T0 - r.top / s, W1: VW / s, H1: VH / s, k: -1 };
-    mb.classList.add('fs'); document.documentElement.classList.add('web-fs');
-    fsApply(useK.v);
-  }
-  function fsApply(k){
-    if (!fs || k === fs.k) return; fs.k = k;
-    const L = fs.L0 + (fs.L1 - fs.L0) * k, T = fs.T0 + (fs.T1 - fs.T0) * k, Wb = fs.W0 + (fs.W1 - fs.W0) * k, Hb = fs.H0 + (fs.H1 - fs.H0) * k;
-    Object.assign(scr.style, { left: L.toFixed(2) + 'px', top: T.toFixed(2) + 'px', width: Wb.toFixed(2) + 'px', height: Hb.toFixed(2) + 'px', borderRadius: (k > 0.999 ? 0 : 6 * (1 - k) / fs.s).toFixed(2) + 'px' });
-    const f = fs.x.frame; if (f) Object.assign(f.style, { width: fs.VW + 'px', height: fs.VH + 'px', transform: `scale(${(Wb / fs.VW).toFixed(5)})` });
-  }
-  function fsEnd(){
-    if (!fs) return; const f = fs.x.frame;
-    ['left', 'top', 'width', 'height', 'borderRadius'].forEach(k => { scr.style[k] = ''; });
-    if (f) ['width', 'height', 'transform'].forEach(k => { f.style[k] = ''; });
-    mb.classList.remove('fs'); document.documentElement.classList.remove('web-fs'); fs = null;
-  }
 
   // 사용 중
   let using = null, hold = 0;
@@ -3188,8 +2971,7 @@ window.ticker = (() => {
     if (useK.v === useK.to) return;
     const u = Math.min(1, (performance.now() - useK.t0) / useK.dur), e = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
     useK.v = u >= 1 ? useK.to : useK.from + (useK.to - useK.from) * e;
-    if (fs) { fsApply(useK.v); if (useK.v === 0 && !using) fsEnd(); }
-    Stage.refresh();                                 // scene-web이 useK로 카메라를 화면 속까지 당긴다(모바일은 카메라 대신 위의 상자)
+    Stage.refresh();
   });
   function enterUse(){
     const x = panes[sel]; if (!x || using || !usable(Stage.state.p)) return;
@@ -3199,9 +2981,8 @@ window.ticker = (() => {
     if (!x.frame) mount(x);
     using = x; hold = Stage.hold('web');
     x.pane.inert = false; x.frame.tabIndex = 0; mb.classList.add('using'); document.documentElement.classList.add('web-using');
-    if (narrow()) { if (!fs) fsBegin(x); else fs.x = x; }
     noteText(); note.classList.remove('is-cue'); void note.offsetWidth; note.classList.add('is-cue');
-    animUse(1, narrow() ? 560 : 600);
+    animUse(1, 600);
     setTimeout(() => { if (using === x && x.frame) x.frame.focus(); }, 60);
   }
   function exitUse(){
@@ -3210,12 +2991,9 @@ window.ticker = (() => {
     mb.classList.remove('using'); document.documentElement.classList.remove('web-using'); noteText(); note.classList.remove('is-cue');
     hit.focus({ preventScroll: true });
     if (hold) { Stage.release(hold); hold = 0; }
-    animUse(0, fs ? 520 : 450);
+    animUse(0, 450);
   }
   hit.addEventListener('click', e => { e.stopPropagation(); enterUse(); });
-  close.addEventListener('click', e => { e.stopPropagation(); exitUse(); });
-  // 전체 화면 중 회전·주소창 변화로 뷰포트가 바뀌면 나온다(상자 계산이 그 크기 기준이다)
-  addEventListener('resize', () => { if (fs && (Math.abs(innerWidth - fs.VW) > 1 || Math.abs(innerHeight - fs.VH) > 80)) exitUse(); });
   hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterUse(); } });
   bezel.addEventListener('click', e => { if (using && !e.target.closest('.mb-screen')) { e.stopPropagation(); exitUse(); } });
   // 화면 밖 아무 곳: iframe 안 클릭은 부모에 오지 않으므로, 부모가 받는 클릭은 모두 「밖」이다
@@ -3231,12 +3009,12 @@ window.ticker = (() => {
   let lp = NaN, noteKey = '';
   noteText();
   function placeNote(p){
-    const show = (!!using && !fs) || (!HOVER.matches && !fs && p >= WEB - 0.4 && p <= END - 0.75 && useK.v < 0.01);
+    const show = (!!using) || (!HOVER.matches && p >= WEB - 0.4 && p <= END - 0.75 && useK.v < 0.01);
     if (!show) { if (noteKey !== '0') { noteKey = '0'; note.classList.remove('on'); } return; }
     const r = mb.querySelector('.mb-screen').getBoundingClientRect();
     const x = Math.min(innerWidth - 20, Math.max(20, r.left + r.width / 2));
     // 마우스로 쓰는 동안은 화면 바로 아래(덮개 턱), 터치는 늘 화면 바로 위(아래는 덮개 턱이 얇아 키보드에 얹힌다, 375 실측)
-    const below = using && HOVER.matches, y = below ? Math.min(innerHeight - 10, r.bottom + 14) : Math.max(10, r.top - (narrow() ? 26 : 8));   // 위(820 이하): WebGL 덮개 테두리가 DOM 화면보다 약 16px 위까지 그려진다(19 세로 구도에서 글이 테두리에 걸렸다)
+    const below = using && HOVER.matches, y = below ? Math.min(innerHeight - 10, r.bottom + 14) : Math.max(10, r.top - 8);   // 위(820 이하): WebGL 덮개 테두리가 DOM 화면보다 약 16px 위까지 그려진다(19 세로 구도에서 글이 테두리에 걸렸다)
     const key = [x, y, below ? 1 : 0].map(v => v.toFixed(1)).join(); if (key === noteKey) return; noteKey = key;
     note.style.transform = `translate3d(calc(${x.toFixed(1)}px - 50%),calc(${y.toFixed(1)}px - ${below ? 0 : 100}%),0)`; note.classList.add('on');
   }
@@ -3259,7 +3037,6 @@ window.ticker = (() => {
   // 명함·줄의 물리는 hero.js 루프에서 돌고, 이 장면은 진행값만 넘긴다. 카메라는 p=1에서 Stage.world.station.work()와 같다
   if (!window.Stage || !Stage.enabled || !window.Hero) return;
   const layer = document.querySelector('.stage-layer[data-scene="hero"]');
-  const copyEl = layer.querySelector('.copy');
   const DEAL = 0.5;     // 미끄러지던 명함이 더미를 치는 순간(0.5)에 흩어진다
   // 숙임 θ는 0.18~0.70, 바라보는 점 T는 그보다 앞서 0.18~0.54에 책상 쪽(모서리를 축으로 도는 호)으로 간다.
   // 같은 곡선으로 함께 가면 감속 꼬리(θ 70~90°)에서 벽이 화면 위에 납작한 띠로 오래 남아 워드마크가 가짜 이탤릭처럼 읽혔다(10-21 검수).
@@ -3267,7 +3044,6 @@ window.ticker = (() => {
   function camera(t){
     const Wd = Stage.world; if (!Wd) return;
     const D = Wd.dims, e = Wd.easeCam((t - 0.18) / 0.52), eT = Wd.easeCam((t - 0.18) / 0.36), th = 90 * e, aT = Math.PI / 2 * eT;
-    // 끝값은 work 정거장의 바라보는 점(데스크톱 Dt/2, 모바일은 긴 책상 맨 위 H/2). 같은 값으로 끝나야 p=1에서 카메라가 튀지 않는다
     const W1 = Wd.station.work(), r = D.H / 2 + (W1.Tz - D.H / 2) * eT, d0 = Stage.camera.P(), d1 = W1.d;
     Stage.camera.set(e >= 1 ? Wd.station.work() : { th, Tx: 0, Ty: -r * Math.cos(aT), Tz: r * Math.sin(aT), d: d0 + (d1 - d0) * e });
   }
@@ -3277,9 +3053,6 @@ window.ticker = (() => {
     progress(t, s){
       Hero.carry(t);
       camera(t);
-      // 세로 화면(10-21 점검표 ②): 긴 책상 맨 위를 바라보느라 벽이 0.5 뒤까지 화면 위에 납작한 띠로 남아 글과 이름이 가짜 이탤릭으로 읽힌다.
-      // 벽 위 글 묶음(.copy, 3D 자식이 없는 잎 요소)만 숙이는 동안 지운다(0.26~0.4). 데스크톱은 벽이 0.5에 화면 밖으로 나가 그대로 둔다
-      if (copyEl) copyEl.style.opacity = innerWidth <= 820 ? (1 - Stage.world.ease((t - 0.26) / 0.14)).toFixed(3) : '';
       Stage.tone(Stage.world.toneOf(s.p));   // 숙이는 동안 방이 한 단계 어두워진다(world.js 책상 조명, 10-21)
       const T = window.Table; if (!T) return;
       if (t >= DEAL && !T.dealt && s.dir > 0) T.deal();
@@ -3302,7 +3075,7 @@ window.ticker = (() => {
     // 잠기는 구간은 work를 떠나자마자(1.05~1.30). 명함 자리(책상 앞 오른쪽)는 맥북 뒤라, 카메라가 맥북 쪽으로 돌면 화면에 겹친다.
     // 맥북은 WebGL이라 DOM 명함을 가리지 못해 명함이 화면을 뚫고 지나가 보였다(10-21 대표님 화면, 겹침은 p≈1.36부터) → 겹치기 전에 다 잠긴다
     // 세로 화면은 카메라가 긴 책상을 따라 내려가 맨 아래 명함을 만나는 구간(p 1~1.18)이 있어, 그 뒤(1.22~1.47)에 잠긴다
-    const dim0 = innerWidth <= 820 ? web - 0.78 : web - 0.95;
+    const dim0 = web - 0.95;
     if (web > 0) Hero.desk.show(1 - ease((s.p - dim0) / 0.25));
     // 맺음 자리: 명함이 다 잠긴 뒤(맥북 앞 정거장 0.2 앞)부터 맥북 왼쪽 여백에 있다. 보이지 않는 동안 바뀌므로 되감아도 순간 이동이 보이지 않는다
     if (web > 0 && Hero.desk.end) Hero.desk.end(s.p >= web - 0.2);
@@ -3322,7 +3095,7 @@ window.ticker = (() => {
     range: [1, 2],
     progress(t){
       const T = window.Table; if (!T) return;
-      const g = GATHER + (Stage.world && Stage.world.pan ? Stage.world.pan() : 0);   // 모바일 세로 책상은 책상을 다 내려간 뒤에 모은다
+      const g = GATHER;
       // 카드 상태는 p의 순수 함수(world.js가 순간 이동 뒤에도 맞춘다). g~g+FOLD에서는 진행값을 따라 접힌다(10-30)
       if (t > g + FOLD) { if (T.folding) T.fold(1); else if (T.dealt) T.gather(); }
       else if (t > g) T.fold((t - g) / FOLD);
@@ -3356,7 +3129,7 @@ window.ticker = (() => {
   function measure(){
     // 화면(iframe) 크기 = 화면 속 정거장에서 뷰포트의 96%(375급은 92%)를 배율 1로 채우는 크기. 16:10
     // 88%: 화면 속에서도 위쪽에 상태 글(「사용 중 · 나가기 Esc」)이 서비스 화면과 겹치지 않을 띠가 남는다(13의 96%에서 줄임, 배율 1은 그대로)
-    const fill = W.mobile ? 0.92 : 0.88;
+    const fill = 0.88;
     G.Wi = Math.round(fill * Math.min(W.Wd, 1.6 * W.H)); G.Hi = Math.round(G.Wi / 1.6);
     G.bz = Math.round(G.Wi * 0.0148); G.chin = Math.round(G.Wi * 0.0412);   // 베젤·턱: v09.psd(은색 16형) 실측 비율(card-drop W2)
     G.lidW = G.Wi + 2 * G.bz; G.lidH = G.Hi + G.bz + G.chin; G.baseD = Math.round(G.lidW * 0.69);
@@ -3364,18 +3137,15 @@ window.ticker = (() => {
     // 힌지는 벽에서 덮개 폭의 0.9배(실물 약 32cm) 앞에 둔다(10-21 대표님: 맥북 뒤로 우리 방 벽과 책상 모서리가 보이게).
     // 베젤 거리 카메라에서 모서리 선이 화면 높이 45~50% 안팎(1440 y≈430)에 와서, 왼쪽 목록과 아래 글 격자 사이를 지나고 덮개 뒤로 이어진다
     // 375급은 카드 테이블 카메라(d 1.2P)가 책상 폭보다 넓게 보므로, 맥북을 옆으로 더 떼어 놓아야 카드 테이블에서 맥북 모서리가 비치지 않는다
-    G.cx = Math.round(W.Wd / 2 + (W.mobile ? 0.85 : 0.53) * W.Wd + G.lidW / 2); G.zh = Math.round(0.9 * G.lidW);
+    G.cx = Math.round(W.Wd / 2 + 0.53 * W.Wd + G.lidW / 2); G.zh = Math.round(0.9 * G.lidW);
     Object.assign(mb.style, { left: (G.cx - G.lidW / 2) + 'px', top: G.zh + 'px', width: G.lidW + 'px' });
     mb.style.setProperty('--wi', G.Wi + 'px'); mb.style.setProperty('--hi', G.Hi + 'px'); mb.style.setProperty('--bz', G.bz + 'px'); mb.style.setProperty('--chin', G.chin + 'px');
     info.style.setProperty('--work-frame', workFrame() + 'px');
     // Convert the preview's viewport height limit to the 3D display's local scale.
-    mb.style.setProperty('--preview-scale', W.mobile ? '1' : (G.Wi / previewWidth()).toFixed(5));
+    mb.style.setProperty('--preview-scale', (G.Wi / previewWidth()).toFixed(5));
     mb.style.setProperty('--gap', Math.round(G.Wi * 0.06) + 'px');
-    mb.style.setProperty('--ls', (G.Wi / (W.mobile ? 1280 : 1728)).toFixed(5));   // 화면 속 서비스의 논리 해상도 배율(stage.css .mb-pane iframe)
+    mb.style.setProperty('--ls', (G.Wi / 1728).toFixed(5));
     Object.assign(base.style, { width: G.lidW + 'px', height: G.baseD + 'px' });
-    // 모바일 글 격자는 맥북 몸체 앞 끝 아래에 놓는다: 그 뷰포트 y를 알려 준다(6-macbook.css --txt-top)
-    if (W.mobile) mobDlv = mobPick();
-    if (info) { if (W.mobile) info.style.setProperty('--txt-top', txtTop + 'px'); else info.style.removeProperty('--txt-top'); }
     Object.assign(lid.style, { width: G.lidW + 'px', height: G.lidH + 'px', top: -G.lidH + 'px' });
     setLid(OPEN);
   }
@@ -3389,20 +3159,17 @@ window.ticker = (() => {
     return { Tx: G.cx - W.Wd / 2, Ty: -t - r * Math.cos(a), Tz: G.zh - r * Math.sin(a) };
   };
   // 정거장 카메라
+  function safeTop(){
+    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;padding-top:env(safe-area-inset-top,0px);visibility:hidden';
+    document.body.appendChild(pr); const v = parseFloat(getComputedStyle(pr).paddingTop) || 0; pr.remove(); return v;
+  }
   const cam = {
     inside: () => ({ th: TH, ...screen(), d: P() }),
     // 맥북 앞: 덮개 폭이 화면의 46%(원근 P 고정이라 키보드면이 1.7~2배로 커지므로 덮개를 작게 잡는다, card-drop 1120·375 실측), 맥북은 가운데에서 살짝 오른쪽 아래
-    // 가로로 넓은 모바일 폭(800×700 등)은 폭 기준이면 맥북이 화면 높이를 다 차지해 위쪽 글 격자가 화면을 덮는다: 맞춤 폭을 높이로 제한한다(card-drop 실측, 375×812는 그대로)
-    front: () => { const s = screen(), d = G.lidW * P() / (W.mobile ? Math.min(0.8 * W.Wd, 0.5 * W.H) : 0.46 * W.Wd), k = d / P(); return { th: TH, Tx: s.Tx - (W.mobile ? 0 : 0.09 * W.Wd * k), Ty: s.Ty + (W.mobile ? -0.1 : 0.15) * W.H * k, Tz: s.Tz, d }; },
+    front: () => { const s = screen(), d = G.lidW * P() / (0.46 * W.Wd), k = d / P(); return { th: TH, Tx: s.Tx - (0.09 * W.Wd * k), Ty: s.Ty + 0.15 * W.H * k, Tz: s.Tz, d }; },
     // 베젤 거리(맥북 정거장): 화면 폭이 뷰포트의 52%(10-21 card-drop 제안, 맥북 뒤로 벽·책상 모서리가 보이게. 예전 66%), 키보드 윗줄이 아래에 걸린다. 서비스가 바뀌면 글 격자도 바뀌므로 맥북은 오른쪽, 글은 왼쪽 아래(375급은 화면 폭 86%, 글은 아래)
     bezel: () => {
       const s = screen();
-      if (W.mobile) {
-        // 820 이하(10-21 대표님 「맥북 유지 + 써 보기 전체 화면」, 16 4항): 카메라를 덮개에 붙인다. 거리 P = 배율 1이라 화면이 폭의 92%(G.Wi).
-        // 바라보는 점을 덮개를 따라 위로 옮겨 화면을 아래로 내리고, 화면 아래끝이 몸체를 자른다(낮은 화면은 힌지와 키보드 첫 줄 사이, 키 큰 화면은 키보드 줄 사이: mobPick)
-        const a = TH * Math.PI / 180, dl = mobDl();
-        return { th: TH, Tx: s.Tx, Ty: s.Ty - dl * Math.cos(a), Tz: s.Tz - dl * Math.sin(a), d: P() };
-      }
       const d = G.Wi * P() / previewWidth(), k = d / P(), xc = W.Wd / 2 + 0.27 * workFrame();
       return { th: TH, Tx: s.Tx - (xc - W.Wd / 2) * k, Ty: s.Ty + 0.055 * W.H * k, Tz: s.Tz + 0.03 * W.H * k, d };
     },
@@ -3420,40 +3187,6 @@ window.ticker = (() => {
       return { th: 90, Tx: e.x, Ty: 0, Tz: e.z + (W.H / 2 - centerY) * k, d: k * P() };
     },
   };
-  // 모바일 베젤 카메라에서 화면 가운데가 뷰포트 가운데보다 내려가는 거리 mobDl(배율 1이라 px 그대로). measure가 mobPick으로 정한다
-  let mobDlv = 0;
-  // 화면 아래를 가리는 높이(10-21 대표님 실기기 판정 「아래로 많이 처짐」): iOS 26 Safari는 주소 막대가 페이지 위에 떠 있어 innerHeight가 막대 뒤까지 잰다.
-  // 100svh와의 차이 · safe-area 아래 · iOS 26 Safari(홈 화면 앱 제외)의 떠 있는 막대 몫(88px) 중 큰 값. ?obs=90 으로 흉내 낼 수 있다
-  function obscuredBottom(){
-    const q = new URLSearchParams(location.search).get('obs'); if (q != null) return Math.max(0, +q || 0);
-    const pr = document.createElement('div');
-    pr.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100svh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
-    document.body.appendChild(pr); const sb = parseFloat(getComputedStyle(pr).paddingBottom) || 0, svh = pr.offsetHeight - sb; pr.remove();
-    const ua = navigator.userAgent, v = +((ua.match(/Version\/(\d+)/) || [])[1] || 0);
-    const ios26 = /iPhone/.test(ua) && v >= 26 && !/CriOS|FxiOS|EdgiOS/.test(ua) && !navigator.standalone;
-    return Math.max(0, W.H - svh, sb, ios26 ? 88 : 0);
-  }
-  // 19 모바일 세로 구도(10-21 대표님 승인 「같은 3D 무대, 세로 화면용 카메라·배치만」): 맥북 화면이 위쪽에서 폭의 92%를 채우고(배율 1),
-  // 이름·목록·소개는 몸체 앞 끝 아래 책상 위에 놓는다. 맥북과 글 묶음 전체를 보이는 높이(주소 막대 제외) 안에서 세로 가운데에 둔다.
-  // 몸체 앞 끝(힌지에서 몸체를 따라 u = 몸체 깊이)의 화면 y = H/2 + (r + mobDl + u·sinθ)·P/(P − u·cosθ)
-  let txtTop = 0;
-  function mobPick(){
-    const r = G.Hi / 2 + G.chin, Hv = W.H - obscuredBottom(), lip = G.Wi * 0.0222;
-    const a = TH * Math.PI / 180, Pp = P(), sn = Math.sin(a), cs = Math.cos(a), u = G.baseD, f = Pp / (Pp - u * cs);
-    const ib = info && info.querySelector('.wi-body');
-    const T = ib ? ib.getBoundingClientRect().height : 0.3 * Hv;
-    const minTop = safeTop() + 40, GAP = Math.round(Math.min(32, 0.035 * Hv));   // 위: 써 보기 안내 한 줄 자리
-    const dlOf = top => top + lip + G.Hi / 2 - W.H / 2, frontOf = dl => W.H / 2 + (r + dl + u * sn) * f;
-    let top = minTop;
-    for (let k = 0; k < 3; k++) { const h = frontOf(dlOf(top)) - top + GAP + T; top = Math.max(minTop, Math.round((Hv - h) / 2)); }
-    const dl = dlOf(top); txtTop = Math.round(frontOf(dl) + GAP);
-    return dl;
-  }
-  function safeTop(){
-    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;padding-top:env(safe-area-inset-top,0px);visibility:hidden';
-    document.body.appendChild(pr); const v = parseFloat(getComputedStyle(pr).paddingTop) || 0; pr.remove(); return v;
-  }
-  const mobDl = () => mobDlv;
   const mix = (a, b, t, tT = t) => ({ th: lerp(a.th, b.th, t), Tx: lerp(a.Tx, b.Tx, tT), Ty: lerp(a.Ty, b.Ty, tT), Tz: lerp(a.Tz, b.Tz, tT), d: lerp(a.d, b.d, t) });
   const ST = n => Stage.config.stations.findIndex(x => x.name === n);
   const WEB = () => ST('web'), END = () => Stage.config.stations.length - 1;
@@ -3463,10 +3196,6 @@ window.ticker = (() => {
     if (p <= w - 1) return Wd.station.work();
     if (p <= w) {                                   // 맥북으로: 카드가 모이고 숨(0~0.25) 뒤, 바라보는 점(0.25~0.65)이 θ·거리(0.25~0.85)보다 앞선다
       const t = p - (w - 1);
-      // 모바일(10-21 조율): 책상 맨 아래 카드 더미에서 맥북까지가 화면 반 장보다 멀어, 바라보는 점이 먼저 가면 둘 다 없는 빈 책상이 보였다.
-      // 고개(θ)를 먼저 들어 더미를 화면 아래에 둔 채 맥북을 앞쪽에 들이고, 바라보는 점은 뒤따라간다. 데스크톱은 그대로
-      if (W.mobile) { const a = Wd.station.work(), b = cam.bezel(), eA = easeCam((t - 0.22) / 0.4), c = mix(a, b, eA, easeCam((t - 0.32) / 0.5));
-        c.Tx = lerp(a.Tx, b.Tx, easeCam((t - 0.3) / 0.38)); return c; }                   // 맥북이 책상 가운데에서 비켜 있어 좌우는 고개와 같이 옮긴다(옆 가장자리에 반쯤 걸린 프레임 방지)
       const eT = easeCam((t - 0.25) / 0.4), eA = easeCam((t - 0.25) / 0.6);
       return mix(Wd.station.work(), cam.bezel(), eA, eT);
     }
@@ -3486,12 +3215,12 @@ window.ticker = (() => {
       const p = s.p; let c = path(p);
       mb.hidden = p >= END() - .65;
       const uk = Stage.web ? Stage.web.useK : 0;
-      if (uk > 0 && !W.mobile) c = mix(c, cam.inside(), uk);     // 사용 중: 그 자리에서 화면 속(배율 1)까지. 모바일은 카메라를 두고 화면 사각형이 전체 화면으로 커진다(web-live.js)
+      if (uk > 0) c = mix(c, cam.inside(), uk);
       Stage.camera.set(c);
       Stage.tone(Wd.toneOf(p));
       // 둥근 빛웅덩이는 맥북 구간에서 끈다: 화면 빛은 macbook3d.js의 면광원(키보드면·책상)이 맡는다(11 반려 목록 「흐린 원형 화면 빛」)
       if (pool) { Stage.state._poolSet = true; Wd.poolOp(0.5 * Wd.nightOf(Stage.state.dk) * clamp01((WEB() - 0.5 - p) / 0.4)); }
-      if (info) { const v = (uk > 0 ? (W.mobile ? 1 - clamp01(uk / 0.3) : 1 - uk) : 1) * infoOf(p), str = v.toFixed(3); if (str !== infoStr) { infoStr = str; info.style.opacity = str; info.style.visibility = v > 0.01 ? 'visible' : 'hidden'; } }
+      if (info) { const v = (uk > 0 ? (1 - uk) : 1) * infoOf(p), str = v.toFixed(3); if (str !== infoStr) { infoStr = str; info.style.opacity = str; info.style.visibility = v > 0.01 ? 'visible' : 'hidden'; } }
     },
   });
   Stage.webPath = path;
@@ -3509,6 +3238,7 @@ window.ticker = (() => {
 
 
 <script src="profile/flipwords.js"></script>
+<script src="profile/touch.js"></script>
 <script src="profile/browse.js"></script>
 <template id="scrapbook-pages">
 <section class="scrap-shelf" aria-label="Karan’s scrapbook">

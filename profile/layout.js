@@ -1,8 +1,12 @@
 /* Layout mode follows available space and primary input, including rotated phones. */
 (() => {
-  const compact = matchMedia('(max-width: 820px), (max-height: 599px), (hover: none) and (pointer: coarse)');
+  // A tablet still reports touch capability when a trackpad is attached.
+  const compact = matchMedia('(max-width: 820px), (any-pointer: coarse) and (orientation: portrait), (any-pointer: coarse) and (max-width: 959px), (any-pointer: coarse) and (max-height: 599px)');
+  const shallow = matchMedia('(max-height: 599px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const documentMode = compact.matches || reduced.matches;
+  const touch = compact.matches;
+  const documentMode = touch || shallow.matches || reduced.matches;
+  if (touch) document.documentElement.classList.add('touch-layout');
   const schedule = callback => {
     let frame = 0;
     return () => {
@@ -10,7 +14,7 @@
       frame = requestAnimationFrame(() => { frame = 0; callback(); });
     };
   };
-  window.PortfolioLayout = { documentMode, schedule };
+  window.PortfolioLayout = { documentMode, touch, schedule };
   if (!documentMode) {
     document.documentElement.classList.remove('stage-off');
     document.documentElement.classList.add('stage-preparing');
@@ -19,7 +23,7 @@
   const change = () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if ((compact.matches || reduced.matches) === documentMode) return;
+      if (compact.matches === touch && (touch || shallow.matches || reduced.matches) === documentMode) return;
       // Document scrolling does not update the hash; save the visible section first.
       if (!window.Stage?.enabled) {
         const sections = [...document.querySelectorAll('#hero, .browse-section')];
@@ -33,6 +37,7 @@
       location.reload();
     }, 250);
   };
+  shallow.addEventListener('change', change);
   compact.addEventListener('change', change);
   reduced.addEventListener('change', change);
 })();

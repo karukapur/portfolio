@@ -18,6 +18,8 @@ html.stage-on .mb.sttc-macbook .mb-base::after {
   box-shadow: inset 0 2px 2px #717378;
 }
 html.stage-on .mb.sttc-macbook .mb-face {
+  /* Keep the live preview in front of the lid in WebKit's 3D compositor. */
+  transform: translateZ(2px);
   border-radius: 18px 18px 8px 8px;
   background: linear-gradient(135deg, #222327, #09090b 55%, #191a1e);
   box-shadow: inset 0 0 0 2px #a6a8ad, inset 0 0 0 4px #35363b, 0 3px 0 #8a8c91, 0 12px 28px rgba(35,36,44,.18);
