@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const base = process.env.PORTFOLIO_URL || 'http://localhost:4173';
 const output = process.env.PORTFOLIO_QA_OUTPUT || path.resolve('artifacts/responsive/touch');
 const phones = [[320,568,2],[375,667,2],[375,812,3],[414,896,2],[390,844,3],[393,852,3],
-  [402,874,3],[428,926,3],[430,932,3],[440,956,3],[360,800,3],[412,915,3],[480,960,2]];
+  [402,874,3],[428,926,3],[430,932,3],[440,956,3],[360,800,3],[412,915,3],[405,880,3],[480,960,2]];
 const tablets = [[744,1133],[768,1024],[810,1080],[820,1180],[834,1194],[834,1210],[1024,1366],[1032,1376]];
 const sizes = [...phones, ...tablets].flatMap(([w,h,d=2]) => [[w,h,d,false],[h,w,d,w>=744]]);
 const results = [];
@@ -58,6 +58,9 @@ async function check(browser,engine,[width,height,deviceScaleFactor,desktop]) {
       await capture((i+1)+'-'+id);
     }
     if (!desktop) {
+      assert.equal(await page.locator('.site-header a[href="#contact"]').textContent(), 'Contact');
+      assert.equal(await page.locator('.contact-icons a svg').count(), 4);
+      assert.equal(await page.locator('.scrap-window').evaluate(el=>getComputedStyle(el).overflowY), 'visible');
       await page.locator('.scrap-cover').tap();
       await page.waitForFunction(()=>document.querySelector('.scrap-binding').dataset.page==='1');
       await capture('4-open');

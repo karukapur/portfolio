@@ -23,7 +23,7 @@
 .scrap-verso {transform:rotateY(180deg)}
 .scrap-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:640px){
- .browse-contact .scrap-window {width:min(100%,340px);aspect-ratio:.78;overflow:clip;overflow-clip-margin:8px}
+ .browse-contact .scrap-window {width:min(100%,340px);aspect-ratio:.78}
  .scrap-binding {width:100%;margin-left:0;transform:rotate(var(--book-angle,-7deg)) scale(var(--phone-scale,.87))}
 }
 .scrap-binding:focus:not(:focus-visible) {outline:none}

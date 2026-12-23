@@ -10,18 +10,18 @@
   const experience = ['edge-ai', 'sustainability', 'sttc', 'embedded', 'camh', 'noshi-boshi', 'education'].map(byId);
   const art = {
     sustainability: 'report-cover.svg',
-    sttc: 'sttc-keyboard.svg',
+    sttc: touch ? 'scrapbook/photos/7456736903309201409-02.webp' : 'sttc-keyboard.svg',
     edgesentry: 'edgesentry-mockup.webp',
     flipwords: 'flipwords-mockup.webp'
   };
   function card(p, work) {
     const id = !work && selectedIds.includes(p.id) ? 'experience-' + p.id : p.id;
+    const eventPhoto = touch && id === 'sttc';
     const media = work
-      ? `<img src="${base}profile/${art[p.id] || p.video.poster}" alt="${esc(p.mockup?.alt)}" loading="lazy">`
+      ? `<img src="${base}profile/${art[p.id] || p.video.poster}" alt="${esc(eventPhoto ? 'Group photo at the STTC founding event' : p.mockup?.alt)}" loading="lazy">`
       : p.logos.map(logo => `<img src="${base}${logo.src}" alt="" loading="lazy">`).join('');
     const url = work && (p.sourceUrl || p.liveUrl);
-    return `<article class="${work ? 'browse-project' : 'experience-card'}" id="${id}" style="--paper:${p.color}" aria-labelledby="title-${id}">
-      <div class="deck-art">${media}</div>
+    const caption = `
       <p class="deck-date">${esc(work ? p.caseStudy.status : p.timeline.trim())}</p>
       <h3 id="title-${id}">${esc(work ? p.name : p.organization)}</h3>
       ${work ? '' : `<p class="deck-role">${esc(p.role)}</p>`}
@@ -29,7 +29,11 @@
       <div class="deck-links">
         <a href="${base}profile/project.html?id=${p.id}">${work ? 'Read case study' : 'Read the story'} ↗</a>
         ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${p.sourceUrl ? 'GitHub' : 'Website'} ↗</a>` : ''}
-      </div>
+      </div>`;
+    const picture = eventPhoto ? `<div class="event-print">${media}</div>` : media;
+    return `<article class="${work ? 'browse-project' : 'experience-card'}" id="${id}" style="--paper:${p.color}" aria-labelledby="title-${id}">
+      <div class="deck-art">${picture}</div>
+      ${touch && work ? `<div class="project-caption">${caption}</div>` : caption}
     </article>`;
   }
   function section(id, title, items, work = false) {
@@ -46,8 +50,8 @@
   }
   host.innerHTML = section('experience', 'Experience', experience) +
     section('projects', 'Work', selectedProjects, true) +
-    `<section class="browse-section browse-contact" id="contact" aria-label="${touch ? 'Scrapbook' : 'Contact'}">
-      ${touch ? '<a href="#hero">Back to top ↑</a>' : `<h2>Contact</h2><a href="mailto:${esc(PORTFOLIO.email)}">${esc(PORTFOLIO.email)}</a> · <a href="${esc(PORTFOLIO.linkedin)}">LinkedIn</a> · <a href="${esc(PORTFOLIO.github)}">GitHub</a>`}
+    `<section class="browse-section browse-contact" id="contact" aria-label="Contact">
+      ${touch ? '<nav class="contact-icons" aria-label="Contact Karan"></nav>' : `<h2>Contact</h2><a href="mailto:${esc(PORTFOLIO.email)}">${esc(PORTFOLIO.email)}</a> · <a href="${esc(PORTFOLIO.linkedin)}">LinkedIn</a> · <a href="${esc(PORTFOLIO.github)}">GitHub</a>`}
     </section>`;
   if (touch) PortfolioTouch.init();
 

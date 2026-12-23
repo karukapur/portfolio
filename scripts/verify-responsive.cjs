@@ -19,7 +19,7 @@ const sizes = [[821,600],[821,720],[1024,701],[1101,761],[1024,600],[1280,720],[
       const page = await context.newPage();
       const errors = []; const dependencies = [];
       page.on('pageerror', error => errors.push(error.message));
-      page.on('request', request => { if (/gsap|three@/.test(request.url())) dependencies.push(request.url()); });
+      page.on('request', request => { if (/gsap|three@|Observer\.min\.js/.test(request.url())) dependencies.push(request.url()); });
       await page.goto(base, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const scene = await page.evaluate(() => !!window.Stage?.enabled);

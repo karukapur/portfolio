@@ -12,6 +12,29 @@ if (host && entries.length) {
   const status = shelf.querySelector('[role=status]');
   const phone = matchMedia('(max-width:640px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  // Keep the character attached to the top edge as the cover straightens.
+  if (window.PortfolioLayout?.touch) {
+    const visitor = document.createElement('div');
+    visitor.className = 'book-visitor';
+    visitor.setAttribute('aria-hidden', 'true');
+    visitor.innerHTML = '<canvas></canvas><img src="profile/media/karan-minecraft-avatar.png" alt="">';
+    binding.append(visitor);
+    let animated, visible = false, loading = false;
+    new IntersectionObserver(async ([entry]) => {
+      visible = entry.isIntersecting;
+      if (animated) return animated.setVisible(visible);
+      if (!visible || loading || reduced.matches) return;
+      loading = true;
+      try {
+        const { mountContactAvatar } = await import('../contact-avatar.js');
+        animated = await mountContactAvatar(visitor);
+        animated.setVisible(visible);
+        visitor.classList.add('playing');
+      } catch {
+        // The still portrait remains available without WebGL or network access.
+      }
+    }).observe(shelf);
+  }
   const posts = new Map();
   for (const entry of entries) {
     if (!posts.has(entry.source)) posts.set(entry.source, []);
@@ -148,6 +171,7 @@ if (host && entries.length) {
     position = value;
     const opening = clamp(value);
     const closed = 1 - opening;
+    binding.style.setProperty('--open', String(opening));
     binding.style.setProperty('--book-offset', (-50 * closed) + '%');
     binding.style.setProperty('--book-angle', (-7 * closed) + 'deg');
     binding.style.setProperty('--phone-scale', String(1 - .13 * closed));
@@ -174,7 +198,7 @@ if (host && entries.length) {
       const front = sheet.firstElementChild, back = sheet.lastElementChild;
       // Avoid mirrored paper when WebKit flattens nested 3D layers.
       front.style.visibility = left ? 'hidden' : '';
-      if (back !== front) back.style.visibility = left ? '' : 'hidden';
+      if (back !== front) back.style.visibility = left && !phone.matches ? '' : 'hidden';
       front.setAttribute('aria-hidden', String(left || i !== page || (i !== 0 && !front.hasAttribute('data-topic-page'))));
       if (back !== front) back.setAttribute('aria-hidden', String(!left || i !== page - 1 || !back.hasAttribute('data-topic-page')));
     }

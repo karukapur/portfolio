@@ -109,7 +109,14 @@ async function exercise(browser, width, height, reducedMotion='no-preference') {
     }
     await page.keyboard.press('Escape');
     await waitPage(0);
-    await page.locator('.browse-contact > a').tap();
+    assert.equal(await page.locator('.site-header a[href="#contact"]').textContent(), 'Contact');
+    assert(await page.locator('.book-visitor').isVisible());
+    for (const [label,key] of [['Email','mailto'],['Threads','threads'],['LinkedIn','linkedin'],['GitHub','github']]) {
+      const link = page.locator('.contact-icons a[aria-label="'+label+'"]');
+      assert.equal(await link.getAttribute('href'),await page.evaluate(k=>PORTFOLIO[k],key));
+      assert.equal(await link.textContent(),'');
+    }
+    await nav('hero');
     await page.waitForFunction(()=>scrollY<2);
     await nav('experience');
     await page.locator('#experience .deck-controls button').first().tap();
