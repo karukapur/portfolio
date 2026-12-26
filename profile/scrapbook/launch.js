@@ -149,20 +149,23 @@ if (host && entries.length) {
     }
   }
 
+  // Load the three cover prints before contact opens. Keep the pages lazy.
+  const collage = cover.querySelector('.scrap-collage');
+  for (const entry of entries.filter(entry => entry.cover)) {
+    const print = document.createElement('span');
+    const image = new Image();
+    image.alt = '';
+    image.draggable = false;
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+    image.src = photoURL(entry.small);
+    print.append(image);
+    collage.append(print);
+  }
+
   function activate() {
     if (active) return;
     active = true;
-    const collage = cover.querySelector('.scrap-collage');
-    for (const entry of entries.filter(entry => entry.cover)) {
-      const print = document.createElement('span');
-      const image = new Image();
-      image.alt = '';
-      image.draggable = false;
-      image.decoding = 'async';
-      image.src = photoURL(entry.photo);
-      print.append(image);
-      collage.append(print);
-    }
     pose(position);
   }
 

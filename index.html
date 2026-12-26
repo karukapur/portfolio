@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="profile/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="profile/scrapbook/cover.css?v=archive3">
+<link rel="stylesheet" href="profile/scrapbook/cover.css?v=archive4">
 <link rel="stylesheet" href="profile/scrapbook/pages.css?v=prints2">
 <script src="profile/layout.js?v=touch1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2267,7 +2267,7 @@ window.ticker = (() => {
   // 위 가장자리는 밝고 아래는 그늘진 통통한 입체로 읽힌다. 바닥에는 떠오른 만큼 옅은 그림자가 진다. 색은 원래 글자색(토큰)에 빛을 곱해 토큰을 따라간다.
   // 부풀 때는 살짝 넘쳤다 자리 잡는 스프링, 빠질 때는 늘어지듯 느린 감쇠(약 0.9초). 굵기도 500 → 600으로 조금 따라 붙어 부피를 돕는다.
   // 거리는 경계 없는 가우스. 커서가 없는 터치 기기와 명함을 끄는 동안에는 명함이 커서 대신 끌고 간다. 움직임 줄이기에서는 쓰지 않는다.
-  // 필터는 부푼 글자에만 걸고 납작해지면 뗀다(휴대폰 비용). 같은 손을 끝 화면 큰 줄(「Let's get in touch!」, macbook.js)도 쓴다: Hero.weightText(요소, 보이는지)
+  // 필터는 부푼 글자에만 걸고 납작해지면 뗀다(휴대폰 비용). 같은 손을 끝 화면 큰 줄(「Let's get in touch?」, macbook.js)도 쓴다: Hero.weightText(요소, 보이는지)
   const cardMoving = () => ticker.awake('badge');
   let infSvg = null, infN = 0;
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -2755,7 +2755,7 @@ window.ticker = (() => {
         : `<li><a class="ei-item" href="${c}" target="_blank" rel="noopener noreferrer" aria-label="Open Karan’s ${k} profile"><span class="ei-k">${k} ↗</span><span class="ei-v">${v}</span></a></li>`).join('') +
       `<li><a class="ei-item" href="profile/CV_Karan_Kapur.pdf" download aria-label="Download Karan Kapur’s CV"><span class="ei-k">CV ↓</span><span class="ei-v">Download PDF</span></a></li>` +
       `</ul></div><div class="ei-dn">` +
-      `<a class="ei-a ei-top" href="#" data-go="top">Back to start ${up}</a></div></div><p class="ei-mark" aria-label="Let's get in touch!">Let's get in touch!</p><span class="ei-live" role="status" aria-live="polite"></span>`;
+      `<a class="ei-a ei-top" href="#" data-go="top">Back to start ${up}</a></div></div><p class="ei-mark" aria-label="Let's get in touch?">Let's get in touch?</p><span class="ei-live" role="status" aria-live="polite"></span>`;
     document.body.appendChild(endInfo);
     const live = endInfo.querySelector('.ei-live');
     endInfo.addEventListener('click', e => {
@@ -3259,4 +3259,4 @@ window.ticker = (() => {
   <span class="scrap-sr" role="status"></span>
 </section>
 </template>
-<script type="module" src="profile/scrapbook/launch.js?v=prints3"></script>
+<script type="module" src="profile/scrapbook/launch.js?v=prints4"></script>
