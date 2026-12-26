@@ -159,7 +159,7 @@ if (host && entries.length) {
       image.alt = '';
       image.draggable = false;
       image.decoding = 'async';
-      image.src = photoURL(entry.cover);
+      image.src = photoURL(entry.photo);
       print.append(image);
       collage.append(print);
     }

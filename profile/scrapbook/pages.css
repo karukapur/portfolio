@@ -44,10 +44,9 @@
   background: repeating-linear-gradient(90deg, #998eb6 0 1px, #aa9dc4 1px 3px);
   box-shadow: -1px 1px 3px #47365850;
 }
-.scrap-cover-label {font: 600 3.3cqw/1.2 var(--f-disp); letter-spacing: .13em; text-transform: uppercase}
 .scrap-cover strong {margin: 5% 0 2%; font: 500 13.5cqw/1.03 var(--f-disp); letter-spacing: -.045em; text-shadow: 0 1px #ffffff5c}
 .scrap-cover-subtitle {font: italic 4.1cqw/1.25 Georgia, serif}
-.scrap-cover-bottom {display: flex; justify-content: space-between; gap: 5%; font: 500 3.5cqw/1.2 var(--f-disp)}
+.scrap-cover-bottom {font: 500 3.5cqw/1.2 var(--f-disp)}
 .scrap-collage {position: relative; flex: 1; margin: 7% 3% 6%; min-height: 0}
 .scrap-collage span {
   position: absolute;
